@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GTA 5 RP: Подробный старт новичка, квесты, лицензии, фракции и ошибки первого дня · lillock</title>
+  <style>
+    :root {
+      --bg: #0b0c0f;
+      --surface: #111318;
+      --surface-hover: #161920;
+      --code-bg: #151821;
+      --border: #222631;
+      --border-strong: #323846;
+      --text: #eceef2;
+      --text-secondary: #a2aab8;
+      --text-muted: #6c7484;
+      --quote-bg: #13161e;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+    }
+    html[data-theme="light"] {
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --surface-hover: #f1f3f6;
+      --code-bg: #f3f5f8;
+      --border: #e3e6ec;
+      --border-strong: #c8ceda;
+      --text: #12151c;
+      --text-secondary: #4c5565;
+      --text-muted: #7a8394;
+      --quote-bg: #f3f5f8;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .topbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      height: 34px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text-secondary);
+      font: inherit;
+      font-size: 13px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color .15s, color .15s, background .15s;
+    }
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+    .article {
+      margin-top: 24px;
+    }
+    .article > *:first-child { margin-top: 0; }
+    .article h3 {
+      margin: 28px 0 10px;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .article h3:first-child {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 0;
+    }
+    .article h4 {
+      margin: 20px 0 8px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .article p {
+      margin: 0 0 12px;
+      color: var(--text-secondary);
+    }
+    .article strong { color: var(--text); font-weight: 600; }
+    .article em { color: var(--text-secondary); }
+    .article ul, .article ol {
+      margin: 0 0 14px;
+      padding-left: 20px;
+      color: var(--text-secondary);
+    }
+    .article li { margin-bottom: 8px; }
+    .article li:last-child { margin-bottom: 0; }
+    .article blockquote {
+      margin: 14px 0;
+      padding: 12px 16px;
+      border-left: 2px solid var(--border-strong);
+      background: var(--quote-bg);
+      border-radius: 0 8px 8px 0;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+    .article hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 22px 0;
+    }
+    .article a {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .article figure {
+      margin: 16px 0;
+      padding: 0;
+    }
+    .article figure img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .article figcaption {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .article code {
+      font-family: var(--font-mono);
+      font-size: 0.87em;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      word-break: break-word;
+    }
+    .code-box {
+      margin: 12px 0 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--code-bg);
+      overflow: hidden;
+    }
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .code-lang {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .copy-btn {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-secondary);
+      font: inherit;
+      font-size: 12px;
+      padding: 2px 9px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--border-strong); color: var(--text); }
+    .code-box pre {
+      margin: 0;
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .code-box pre code {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      font-size: inherit;
+      word-break: normal;
+      white-space: pre;
+    }
+    .footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .footer a {
+      color: var(--text-secondary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .footer a:hover { color: var(--text); }
+    @media (max-width: 640px) {
+      .wrap { padding: 20px 14px 48px; }
+      .topbar { flex-direction: column; }
+      h1 { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div>
+        <div class="kicker">lillock · инструкция</div>
+        <h1>GTA 5 RP: Подробный старт новичка, квесты, лицензии, фракции и ошибки первого дня</h1>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn-ghost" id="themeBtn">Светлая тема</button>
+        <a class="btn-ghost" href="https://funpay.com/users/18185027/" target="_blank" rel="noopener">FunPay ↗</a>
+      </div>
+    </header>
+    <main class="article">
+      <p>Подробный гайд первого дня на серверах GTA 5 RP (GTA5RP, Majestic, Arizona V): как не потерять время на невыгодных работах, активировать бонусный промокод, собрать все обязательные лицензии в правильном порядке, выбрать первую фракцию и сэкономить первые десятки тысяч долларов.</p><h3>Точный состав руководства (5 разделов)</h3><ul><li>Раздел 1: Первые 2 часа после создания персонажа (промокод, квесты Путеводителя, транспорт)</li><li>Раздел 2: Правильный порядок получения документов и лицензий (без двойной беготни)</li><li>Раздел 3: Порог начальных работ и быстрая прокачка уровня персонажа</li><li>Раздел 4: Выбор первой фракции (госструктуры, крайм, медиа) и требования к приему</li><li>Раздел 5: Типичные ошибки новичка, которые съедают стартовый капитал</li></ul><h3>1. Первые 2 часа на сервере (разгон x1.5 - x2)</h3><ul><li><strong>Промокод до достижения 3-го уровня:</strong> сразу после появления на карте введите актуальный промокод проекта или крупного стримера в меню/чате (/promo или вкладка Настройки → Промокод). На большинстве серверов он дает стартовую сумму денег и временный Platinum VIP (бонус к опыту и зарплате на работах). Важно успеть до 3-го уровня, иначе окно активации закроется.</li><li><strong>Стартовая линейка квестов (Путеводитель / Квест новичка):</strong> пройдите ее целиком до конца вместо раннего ухода на шахту или стройку. Линейка за 25-40 минут выдает бесплатную банковскую карту, сим-карту, базовую одежду/рюкзак и первые $20 000 - $50 000.</li><li><strong>Транспорт первого дня:</strong> не покупайте личную машину с автосалона на первые деньги - используйте аренду мопеда/скутера или квестовый транспорт, чтобы не тратить деньги на страховки, штрафы и бензин.</li></ul><h3>2. Обязательный порядок получения документов и лицензий</h3><ul><li><strong>Шаг 1 - Водительские права категории B (и грузовая категория на 2-3 уровне):</strong> сдаются в автошколе первыми, открывают работу курьером, такси и дальнобойщиком.</li><li><strong>Шаг 2 - Медицинская карта в центральной больнице (EMS):</strong> нужна до похода за лицензией на оружие и до собеседования в любую государственную фракцию. Сделайте её один раз и следите за сроком действия.</li><li><strong>Шаг 3 - Лицензия на оружие:</strong> оформляется в полиции (LSPD / Sheriff) только при наличии действующей медкарты. Открывает работу инкассатором, охраной и путь в силовые структуры.</li></ul><h3>3. Начальные работы и прокачка уровня до открытия основных профессий</h3><p>Для быстрого перехода ко 2-му и 3-му уровню (где открываются самые доходные маршруты дальнобойщика, инкассатора и фракционные контракты) совмещайте квесты с работами, где есть короткий цикл без долгих перебежек: стройка/порт → курьер на транспорте → дальнобой на арендованном грузовике с учетом бонусов VIP.</p><h3>4. Выбор первой фракции: госструктуры или крайм</h3><ul><li><strong>Государственные организации (EMS, Армия, LSPD, Правительство):</strong> дают стабильную почасовую зарплату, премии за актив, бесплатное лечение/бронежилеты и военный билет (через службу в Армии, который обязателен для LSPD и FIB). Требуют адекватного РП-поведения, знаний базовых правил и медкарты.</li><li><strong>Крайм (банды, мафии, неофициальные семьи):</strong> порог входа проще (не нужна медкарта и военный билет), основной доход строится на контрактах, угонах, закладках и войнах за территории/бизнесы.</li></ul><h3>5. Ошибки новичка, из-за которых теряются первые деньги</h3><ul><li>Казино, кости и рулетки в первые дни - гарантированный сброс стартового капитала обратно к нулю.</li><li>Покупка дорогой одежды и тюнинга на первую бюджетную машину вместо накопления подушки на лицензии и рабочий транспорт.</li><li>Нарушение правил сервера (DM, DB, уход от РП) - деморган и варны блокируют вступление во фракции и отнимают часы прокачки.</li></ul>
+    </main>
+    <footer class="footer">
+      <span>Если инструкция помогла на практике, буду рада честному отзыву на FunPay.</span>
+      <a href="https://funpay.com/users/18185027/" target="_blank" rel="noopener">Магазин lillock ↗</a>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById("themeBtn");
+      function setTheme(t) {
+        root.setAttribute("data-theme", t);
+        btn.textContent = t === "dark" ? "Светлая тема" : "Тёмная тема";
+        localStorage.setItem("lillock_theme", t);
+      }
+      setTheme(localStorage.getItem("lillock_theme") || "dark");
+      btn.addEventListener("click", () => setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+      document.querySelectorAll("[data-copy]").forEach((cb) => {
+        cb.addEventListener("click", function () {
+          const code = this.closest(".code-box").querySelector("code").textContent;
+          navigator.clipboard.writeText(code).then(() => {
+            cb.textContent = "Скопировано ✓";
+            setTimeout(() => (cb.textContent = "Копировать"), 1400);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minecraft (1.20-1.21): Топ-5 простых автоферм на старте выживания · lillock</title>
+  <style>
+    :root {
+      --bg: #0b0c0f;
+      --surface: #111318;
+      --surface-hover: #161920;
+      --code-bg: #151821;
+      --border: #222631;
+      --border-strong: #323846;
+      --text: #eceef2;
+      --text-secondary: #a2aab8;
+      --text-muted: #6c7484;
+      --quote-bg: #13161e;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+    }
+    html[data-theme="light"] {
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --surface-hover: #f1f3f6;
+      --code-bg: #f3f5f8;
+      --border: #e3e6ec;
+      --border-strong: #c8ceda;
+      --text: #12151c;
+      --text-secondary: #4c5565;
+      --text-muted: #7a8394;
+      --quote-bg: #f3f5f8;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .topbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      height: 34px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text-secondary);
+      font: inherit;
+      font-size: 13px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color .15s, color .15s, background .15s;
+    }
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+    .article {
+      margin-top: 24px;
+    }
+    .article > *:first-child { margin-top: 0; }
+    .article h3 {
+      margin: 28px 0 10px;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .article h3:first-child {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 0;
+    }
+    .article h4 {
+      margin: 20px 0 8px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .article p {
+      margin: 0 0 12px;
+      color: var(--text-secondary);
+    }
+    .article strong { color: var(--text); font-weight: 600; }
+    .article em { color: var(--text-secondary); }
+    .article ul, .article ol {
+      margin: 0 0 14px;
+      padding-left: 20px;
+      color: var(--text-secondary);
+    }
+    .article li { margin-bottom: 8px; }
+    .article li:last-child { margin-bottom: 0; }
+    .article blockquote {
+      margin: 14px 0;
+      padding: 12px 16px;
+      border-left: 2px solid var(--border-strong);
+      background: var(--quote-bg);
+      border-radius: 0 8px 8px 0;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+    .article hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 22px 0;
+    }
+    .article a {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .article figure {
+      margin: 16px 0;
+      padding: 0;
+    }
+    .article figure img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .article figcaption {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .article code {
+      font-family: var(--font-mono);
+      font-size: 0.87em;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      word-break: break-word;
+    }
+    .code-box {
+      margin: 12px 0 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--code-bg);
+      overflow: hidden;
+    }
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .code-lang {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .copy-btn {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-secondary);
+      font: inherit;
+      font-size: 12px;
+      padding: 2px 9px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--border-strong); color: var(--text); }
+    .code-box pre {
+      margin: 0;
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .code-box pre code {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      font-size: inherit;
+      word-break: normal;
+      white-space: pre;
+    }
+    .footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .footer a {
+      color: var(--text-secondary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .footer a:hover { color: var(--text); }
+    @media (max-width: 640px) {
+      .wrap { padding: 20px 14px 48px; }
+      .topbar { flex-direction: column; }
+      h1 { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div>
+        <div class="kicker">lillock · инструкция</div>
+        <h1>Minecraft (1.20-1.21): Топ-5 простых автоферм на старте выживания</h1>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn-ghost" id="themeBtn">Светлая тема</button>
+        <a class="btn-ghost" href="https://funpay.com/users/18185027/" target="_blank" rel="noopener">FunPay ↗</a>
+      </div>
+    </header>
+    <main class="article">
+      <p>Пять компактных ферм для первых игровых часов в Minecraft без тонны редстоуна: железо, тростник, бесконечное топливо и опыт, еда и стартовая мобоферма. Указала рабочие нюансы для Java и Bedrock Edition, чтобы фермы точно запустились.</p><h3>1. Компактная ферма железа (~300+ слитков/час)</h3><ul><li><strong>Что нужно:</strong> 3 жителя (с 3 кроватями), 1 зомби с биркой (или в лодке/с предметом в руке, чтобы не деспавнился), ведро лавы, таблички и 1-2 ведра воды + воронка в сундук.</li><li><strong>Схема сборки:</strong> поставьте 3 кровати в маленькой комнате 3×3 для жителей, рядом камеру с зомби так, чтобы жители видели его, но периодически взгляд прерывался (для этого поставьте люк/плиту с водой или пусть зомби чуть прыгает на воде - так жители успевают моргнуть в кровать ночью и гарантированно спавнят големов).</li><li><strong>Зона убийства:</strong> сверху сделайте платформу спавна 5×5 (пол - обычные блоки, вокруг высокие стены), поток воды из угла в угол смывает голема в яму 2×2 с лавой на уровне 2 блока (под табличками/калитками) и воронкой в сундук. На Bedrock Edition ферма железа требует 10-20 жителей и минимум 20 кроватей (плюс все должны иметь рабочие места!).</li></ul><h3>2. Автоферма тростника (бумага, книги, фейерверки)</h3><ul><li><strong>Что нужно на 1 секцию:</strong> песок/земля у воды, Наблюдатель (лицом к тростнику на 3-м блоке высоты), обычный Поршень на 2-м блоке, 1 пыль редстоуна на блоке за поршнем и воронка (или вагонетка с воронкой по рельсам под блоком посадки).</li><li><strong>Как работает:</strong> как только тростник дорастает до 3-го блока, Наблюдатель подаёт сигнал, поршень срубает 2-й и 3-й блоки, а нижний корень остаётся расти дальше. Сразу делайте ряд на 8-12 секций с одним общим потоком воды в сундук.</li></ul><h3>3. Ферма ламинарии (бесконечное топливо и лёгкий опыт)</h3><ul><li><strong>Сбор:</strong> схема один в один как с тростником (наблюдатель на 3-м блоке + поршень на 2-м под водой), только сверху оставляется 1 блок воды, куда всплывает срезанная ламинария и смывается потоком в сундук/коптильню.</li><li><strong>Фарм топлива и XP:</strong> выводите ламинарию воронкой в коптильню (Smoker плавит её в 2 раза быстрее обычной печи). Сушёную ламинарию крафтите в блоки (1 блок переплавляет 20 предметов - полностью окупает печь!). Чтобы забрать весь накопленный опыт печи, поставьте на выходную воронку рычаг, заблокируйте её и достаньте одну переплавленную ламинарию руками - вы сразу получите весь скрытый пул XP.</li></ul><h3>4. Полностью автоматическая ферма еды (тыквы/арбузы или фермер)</h3><ul><li><strong>Вариант на редстоуне (тыквы и арбузы, 100% авто):</strong> чередуйте вскопанные грядки и пустую землю в шахматном порядке. Над каждым ростком поставьте Наблюдатель, смотрящий вниз на сам росток, а рядом над пустым блоком земли - Поршень вниз. Когда рядом вырастает плод, состояние ростка меняется, поршень мгновенно ломает тыкву/арбуз, а вагонетка с воронкой под землёй собирает дроп.</li><li><strong>Вариант с жителем-фермером (морковь/картофель/хлеб):</strong> огород 9×9 с 1 водой в центре и компостером, 1 фермер внутри + голодный второй житель за решеткой/люками с воронкой между ними. Фермер сам собирает урожай и пытается кинуть еду напарнику - воронка перехватывает всё в ваш сундук.</li></ul><h3>5. Стартовая мобоферма-башня (порох, кости, стрелы и XP)</h3><ul><li><strong>Высота шахты падения:</strong> поднимите тёмную комнату на 21-22 блока над точкой сбора - падающие криперы, скелеты и зомби будут оставаться ровно на 1 HP и добиваться одним ударом руки или мечом на «Добычу III» (Looting III).</li><li><strong>Как не блокировать спавн:</strong> внутри тёмной комнаты размером 18×18 делайте 4 квадрата пола и 4 канала шириной 2 блока с открытыми люками по краям (мобы видят люк как целый блок и шагают прямо в воду). На квадраты пола положите ковры через каждые 2 блока (3×3 сеткой), чтобы не спавнились застревающие пауки, и обязательно поднимите ферму над океаном или осветите пещеры внизу на ~128 блоков!</li></ul>
+    </main>
+    <footer class="footer">
+      <span>Если инструкция помогла на практике, буду рада честному отзыву на FunPay.</span>
+      <a href="https://funpay.com/users/18185027/" target="_blank" rel="noopener">Магазин lillock ↗</a>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById("themeBtn");
+      function setTheme(t) {
+        root.setAttribute("data-theme", t);
+        btn.textContent = t === "dark" ? "Светлая тема" : "Тёмная тема";
+        localStorage.setItem("lillock_theme", t);
+      }
+      setTheme(localStorage.getItem("lillock_theme") || "dark");
+      btn.addEventListener("click", () => setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+      document.querySelectorAll("[data-copy]").forEach((cb) => {
+        cb.addEventListener("click", function () {
+          const code = this.closest(".code-box").querySelector("code").textContent;
+          navigator.clipboard.writeText(code).then(() => {
+            cb.textContent = "Скопировано ✓";
+            setTimeout(() => (cb.textContent = "Копировать"), 1400);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

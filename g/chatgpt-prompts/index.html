@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChatGPT: Топ-промты для учёбы, кода, таблиц и работы · lillock</title>
+  <style>
+    :root {
+      --bg: #0b0c0f;
+      --surface: #111318;
+      --surface-hover: #161920;
+      --code-bg: #151821;
+      --border: #222631;
+      --border-strong: #323846;
+      --text: #eceef2;
+      --text-secondary: #a2aab8;
+      --text-muted: #6c7484;
+      --quote-bg: #13161e;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+    }
+    html[data-theme="light"] {
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --surface-hover: #f1f3f6;
+      --code-bg: #f3f5f8;
+      --border: #e3e6ec;
+      --border-strong: #c8ceda;
+      --text: #12151c;
+      --text-secondary: #4c5565;
+      --text-muted: #7a8394;
+      --quote-bg: #f3f5f8;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .topbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      height: 34px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text-secondary);
+      font: inherit;
+      font-size: 13px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color .15s, color .15s, background .15s;
+    }
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+    .article {
+      margin-top: 24px;
+    }
+    .article > *:first-child { margin-top: 0; }
+    .article h3 {
+      margin: 28px 0 10px;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .article h3:first-child {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 0;
+    }
+    .article h4 {
+      margin: 20px 0 8px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .article p {
+      margin: 0 0 12px;
+      color: var(--text-secondary);
+    }
+    .article strong { color: var(--text); font-weight: 600; }
+    .article em { color: var(--text-secondary); }
+    .article ul, .article ol {
+      margin: 0 0 14px;
+      padding-left: 20px;
+      color: var(--text-secondary);
+    }
+    .article li { margin-bottom: 8px; }
+    .article li:last-child { margin-bottom: 0; }
+    .article blockquote {
+      margin: 14px 0;
+      padding: 12px 16px;
+      border-left: 2px solid var(--border-strong);
+      background: var(--quote-bg);
+      border-radius: 0 8px 8px 0;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+    .article hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 22px 0;
+    }
+    .article a {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .article figure {
+      margin: 16px 0;
+      padding: 0;
+    }
+    .article figure img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .article figcaption {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .article code {
+      font-family: var(--font-mono);
+      font-size: 0.87em;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      word-break: break-word;
+    }
+    .code-box {
+      margin: 12px 0 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--code-bg);
+      overflow: hidden;
+    }
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .code-lang {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .copy-btn {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-secondary);
+      font: inherit;
+      font-size: 12px;
+      padding: 2px 9px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--border-strong); color: var(--text); }
+    .code-box pre {
+      margin: 0;
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .code-box pre code {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      font-size: inherit;
+      word-break: normal;
+      white-space: pre;
+    }
+    .footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .footer a {
+      color: var(--text-secondary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .footer a:hover { color: var(--text); }
+    @media (max-width: 640px) {
+      .wrap { padding: 20px 14px 48px; }
+      .topbar { flex-direction: column; }
+      h1 { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div>
+        <div class="kicker">lillock · инструкция</div>
+        <h1>ChatGPT: Топ-промты для учёбы, кода, таблиц и работы</h1>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn-ghost" id="themeBtn">Светлая тема</button>
+        <a class="btn-ghost" href="https://funpay.com/users/18185027/" target="_blank" rel="noopener">FunPay ↗</a>
+      </div>
+    </header>
+    <main class="article">
+      <p>Библиотека рабочих промтов для ChatGPT, которыми пользуюсь сама в задачах по коду, учебе, презентациям и таблицам. Никакой теории: просто копируете нужный шаблон, подставляете свои данные в квадратные скобки и получаете точный результат без десяти уточнений.</p><h3>1. Базовая структура сильного запроса (Р-К-З-Ф)</h3><p>Главная причина слабых ответов ChatGPT - слишком общий запрос в одну строку. Чтобы ответ сразу попадал в цель, держите в запросе 4 опоры:</p><ul><li><strong>Роль:</strong> кем должен выступить ChatGPT (senior Python-разработчик, редактор, методист, аналитик Excel).</li><li><strong>Контекст:</strong> для кого и под какую задачу это делается (курс 2-й, коммерческий проект, отчёт для руководителя).</li><li><strong>Задача:</strong> конкретное действие и ограничения (найди баг без переписывания всей архитектуры, сократи на 30%, убери вводные фразы).</li><li><strong>Формат:</strong> таблица, готовый код с комментариями, структура слайдов или чеклист с шагами.</li></ul><h3>2. Для учёбы, конспектов и подготовки к экзаменам</h3><div class="code-box"><div class="code-head"><span class="code-lang">Код</span><button type="button" class="copy-btn" data-copy>Копировать</button></div><pre><code>Выступи как опытный преподаватель по [ПРЕДМЕТ]. Объясни тему [ТЕМА] простым языком на 3 понятных примерах из практики.
+После объяснения сделай:
+1) Шпаргалку из 7 главных тезисов для повторения за 2 минуты.
+2) 5 проверочных вопросов возрастающей сложности и краткие ответы к ним в конце.</code></pre></div><p>Если нужно быстро разобрать длинный PDF или лекцию:</p><div class="code-box"><div class="code-head"><span class="code-lang">Код</span><button type="button" class="copy-btn" data-copy>Копировать</button></div><pre><code>Сделай структурированный конспект по тексту ниже. Выдели: ключевые определения, формулы/правила и 5 моментов, на которых чаще всего валят на зачёте. Объём - до 300 слов, без общих фраз:
+[ВСТАВИТЬ ТЕКСТ ЛЕКЦИИ]</code></pre></div><h3>3. Для программирования, отладки и ревью кода</h3><div class="code-box"><div class="code-head"><span class="code-lang">Код</span><button type="button" class="copy-btn" data-copy>Копировать</button></div><pre><code>Ты senior-разработчик на [ЯЗЫК / ФРЕЙМВОРК]. Проверь фрагмент кода ниже.
+1) Найди реальные баги, утечки, гонки состояний и граничные случаи.
+2) Предложи минимальный точечный фикс без переписывания всего файла.
+3) Напиши 3 юнит-теста (включая крайний случай), которые проверят исправление.
+Код:
+[ВСТАВИТЬ КОД]</code></pre></div><h3>4. Для презентаций и публичных выступлений</h3><div class="code-box"><div class="code-head"><span class="code-lang">Код</span><button type="button" class="copy-btn" data-copy>Копировать</button></div><pre><code>Составь структуру презентации на [N] слайдов по теме [ТЕМА] для аудитории [КТО СЛУШАЕТ].
+Для каждого слайда дай таблицу из 4 колонок: Заголовок слайда (до 6 слов) | 3 тезиса на слайд (не больше 10 слов каждый) | Идея визуала/графика | Текст речи спикера (30-40 сек).</code></pre></div><h3>5. Для таблиц, Excel и Google Таблиц</h3><div class="code-box"><div class="code-head"><span class="code-lang">Код</span><button type="button" class="copy-btn" data-copy>Копировать</button></div><pre><code>Мне нужна готовая формула для [Excel / Google Таблиц].
+Описание таблицы: в колонке [A] - [ЧТО ТАМ], в колонке [B] - [ЧТО ТАМ].
+Задача: [ОПИСАТЬ РЕЗУЛЬТАТ, НАПР. посчитать сумму по условию за месяц].
+Дай готовую формулу (с разделителями под русскую и английскую локаль) и покажи пример на 3 строках данных.</code></pre></div><h3>6. Для деловых текстов и редактирования без штампов</h3><div class="code-box"><div class="code-head"><span class="code-lang">Код</span><button type="button" class="copy-btn" data-copy>Копировать</button></div><pre><code>Перепиши текст ниже в живом и понятном стиле, как для реального клиента.
+Ограничения: убери канцеляризмы («в рамках данного», «является ключевым», «на сегодняшний день»), сократи объём на 30%, сохрани все цифры и факты. Дай 2 варианта: короткий и чуть подробнее:
+[ТЕКСТ]</code></pre></div><h3>7. Приёмы дожима и безопасность</h3><ul><li><strong>Режим уточнений:</strong> добавляйте в конец «Перед ответом задай 3 уточняющих вопроса, если не хватает вводных». Это экономит время на сложных задачах.</li><li><strong>Сравнение решений:</strong> просите таблицу «Вариант / Плюсы / Минусы / Когда выбирать».</li><li><strong>Приватность:</strong> никогда не вставляйте в запросы реальные пароли, токены, API-ключи, паспортные данные и личные ключи криптокошельков - заменяйте их на заглушки вроде API_KEY_HERE.</li></ul>
+    </main>
+    <footer class="footer">
+      <span>Если инструкция помогла на практике, буду рада честному отзыву на FunPay.</span>
+      <a href="https://funpay.com/users/18185027/" target="_blank" rel="noopener">Магазин lillock ↗</a>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById("themeBtn");
+      function setTheme(t) {
+        root.setAttribute("data-theme", t);
+        btn.textContent = t === "dark" ? "Светлая тема" : "Тёмная тема";
+        localStorage.setItem("lillock_theme", t);
+      }
+      setTheme(localStorage.getItem("lillock_theme") || "dark");
+      btn.addEventListener("click", () => setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+      document.querySelectorAll("[data-copy]").forEach((cb) => {
+        cb.addEventListener("click", function () {
+          const code = this.closest(".code-box").querySelector("code").textContent;
+          navigator.clipboard.writeText(code).then(() => {
+            cb.textContent = "Скопировано ✓";
+            setTimeout(() => (cb.textContent = "Копировать"), 1400);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minecraft: 3 бесплатных способа играть с друзьями по сети (без Hamachi и портов) · lillock</title>
+  <style>
+    :root {
+      --bg: #0b0c0f;
+      --surface: #111318;
+      --surface-hover: #161920;
+      --code-bg: #151821;
+      --border: #222631;
+      --border-strong: #323846;
+      --text: #eceef2;
+      --text-secondary: #a2aab8;
+      --text-muted: #6c7484;
+      --quote-bg: #13161e;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+    }
+    html[data-theme="light"] {
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --surface-hover: #f1f3f6;
+      --code-bg: #f3f5f8;
+      --border: #e3e6ec;
+      --border-strong: #c8ceda;
+      --text: #12151c;
+      --text-secondary: #4c5565;
+      --text-muted: #7a8394;
+      --quote-bg: #f3f5f8;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .topbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      height: 34px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text-secondary);
+      font: inherit;
+      font-size: 13px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color .15s, color .15s, background .15s;
+    }
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+    .article {
+      margin-top: 24px;
+    }
+    .article > *:first-child { margin-top: 0; }
+    .article h3 {
+      margin: 28px 0 10px;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .article h3:first-child {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 0;
+    }
+    .article h4 {
+      margin: 20px 0 8px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .article p {
+      margin: 0 0 12px;
+      color: var(--text-secondary);
+    }
+    .article strong { color: var(--text); font-weight: 600; }
+    .article em { color: var(--text-secondary); }
+    .article ul, .article ol {
+      margin: 0 0 14px;
+      padding-left: 20px;
+      color: var(--text-secondary);
+    }
+    .article li { margin-bottom: 8px; }
+    .article li:last-child { margin-bottom: 0; }
+    .article blockquote {
+      margin: 14px 0;
+      padding: 12px 16px;
+      border-left: 2px solid var(--border-strong);
+      background: var(--quote-bg);
+      border-radius: 0 8px 8px 0;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+    .article hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 22px 0;
+    }
+    .article a {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .article figure {
+      margin: 16px 0;
+      padding: 0;
+    }
+    .article figure img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .article figcaption {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .article code {
+      font-family: var(--font-mono);
+      font-size: 0.87em;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      word-break: break-word;
+    }
+    .code-box {
+      margin: 12px 0 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--code-bg);
+      overflow: hidden;
+    }
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .code-lang {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .copy-btn {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-secondary);
+      font: inherit;
+      font-size: 12px;
+      padding: 2px 9px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--border-strong); color: var(--text); }
+    .code-box pre {
+      margin: 0;
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .code-box pre code {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      font-size: inherit;
+      word-break: normal;
+      white-space: pre;
+    }
+    .footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .footer a {
+      color: var(--text-secondary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .footer a:hover { color: var(--text); }
+    @media (max-width: 640px) {
+      .wrap { padding: 20px 14px 48px; }
+      .topbar { flex-direction: column; }
+      h1 { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div>
+        <div class="kicker">lillock · инструкция</div>
+        <h1>Minecraft: 3 бесплатных способа играть с друзьями по сети (без Hamachi и портов)</h1>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn-ghost" id="themeBtn">Светлая тема</button>
+        <a class="btn-ghost" href="https://funpay.com/users/18185027/" target="_blank" rel="noopener">FunPay ↗</a>
+      </div>
+    </header>
+    <main class="article">
+      <p>Три бесплатных способа поиграть с друзьями на одном мире Minecraft Java (с модами или в ваниле) без покупки хостинга и без возни с Hamachi / пробросом портов роутера, плюс защита пиратского сервера от захода под чужим ником и решение частых ошибок подключения.</p><h3>Способ 1. В 1 клик через мод e4mc или Essential (если играете с одного хоста)</h3><ul><li><strong>e4mc (идеален, чтобы друзьям вообще ничего не качать лишнего):</strong> хост (у кого сохранён мир) скачивает лёгкий open-source мод <strong>e4mc</strong> с официального modrinth.com/mod/e4mc (есть под Fabric, Forge и NeoForge). Друзьям этот мод ставить НЕ нужно! Заходите в одиночный мир → ESC → Открыть для сети (Open to LAN) → в чат сразу выведется временный адрес вида <code>xxxxx.e4mc.link</code>. Отправьте его друзьям - они добавляют адрес в «Сетевая игра» и заходят.</li><li><strong>Если у друзей пиратка (TLauncher / Prism без лицензии):</strong> чтобы пиратские клиенты пускало в LAN-мир с e4mc, поставьте хосту мини-мод <strong>LanServerProperties</strong> и отключите там проверку Online Mode.</li><li><strong>Альтернатива - Essential Mod:</strong> если у всех друзей лицензионные аккаунты и хочется простого списка друзей внутри меню как в Steam/Bedrock.</li></ul><h3>Способ 2. Постоянный бесплатный хостинг (Aternos / FalixNodes)</h3><p>Плюс перед LAN: мир работает, даже если основной друг вышел с компьютера.</p><ol><li><strong>Создайте сервер на</strong> <code>aternos.org</code>→ выберите Java или Bedrock → ядро: <strong>Vanilla</strong> (чистое выживание),<strong>Paper</strong> (лучше FPS + плагины) или <strong>Fabric / Forge</strong> (если ставите моды).</li><li><strong>Настройки → «Пиратский» (online-mode = false):</strong> включите только если хотя бы у одного из вас пиратский лаунчер.</li><li><strong>ОБЯЗАТЕЛЬНАЯ защита при «Пиратском» режиме:</strong> сразу включите <strong>Белый список (Whitelist)</strong> и добавьте туда ники друзей (или поставьте простой плагин логина вроде <strong>AuthMe</strong> на Paper). Без белого списка любой случайный игрок со сканера портов может зайти под вашим ником админа и разнести базу!</li><li><strong>Бэкапы:</strong> в панели Aternos сразу привяжите Google Диск во вкладке «Резервные копии».</li></ol><h3>Способ 3. Туннель Playit.gg (если держите сервер на своём мощном ПК)</h3><ul><li><strong>Когда это лучше Aternos:</strong> хочется высокий прорисовок чанков, тяжёлую сборку на 150+ модов без очереди запуска и лагов бесплатного хостинга.</li><li><strong>Как поднять:</strong> запустите локальный сервер у себя на ПК (порт 25565) и включите бесплатную программу <strong>playit.gg</strong> (create tunnel → Minecraft Java). Она выдаст постоянный публичный адрес без белого IP у провайдера.</li></ul><h3>4. Быстрое решение ошибок подключения («Timed Out» / «Неверная сессия»)</h3><ul><li><strong>Убедитесь, что у хоста и у всех друзей совпадает точная версия игры (например, строго 1.20.1, а не 1.20.4) и одинаковый набор контент-модов.</strong></li><li><strong>Если не пускает в мир - временно проверьте Брандмауэр Windows (разрешите доступ файлу</strong> <code>javaw.exe</code> в частных и публичных сетях).</li></ul>
+    </main>
+    <footer class="footer">
+      <span>Если инструкция помогла на практике, буду рада честному отзыву на FunPay.</span>
+      <a href="https://funpay.com/users/18185027/" target="_blank" rel="noopener">Магазин lillock ↗</a>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById("themeBtn");
+      function setTheme(t) {
+        root.setAttribute("data-theme", t);
+        btn.textContent = t === "dark" ? "Светлая тема" : "Тёмная тема";
+        localStorage.setItem("lillock_theme", t);
+      }
+      setTheme(localStorage.getItem("lillock_theme") || "dark");
+      btn.addEventListener("click", () => setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+      document.querySelectorAll("[data-copy]").forEach((cb) => {
+        cb.addEventListener("click", function () {
+          const code = this.closest(".code-box").querySelector("code").textContent;
+          navigator.clipboard.writeText(code).then(() => {
+            cb.textContent = "Скопировано ✓";
+            setTimeout(() => (cb.textContent = "Копировать"), 1400);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

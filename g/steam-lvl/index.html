@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Уровень Steam: математика XP, бесплатные значки и карты · lillock</title>
+  <style>
+    :root {
+      --bg: #0b0c0f;
+      --surface: #111318;
+      --surface-hover: #161920;
+      --code-bg: #151821;
+      --border: #222631;
+      --border-strong: #323846;
+      --text: #eceef2;
+      --text-secondary: #a2aab8;
+      --text-muted: #6c7484;
+      --quote-bg: #13161e;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+    }
+    html[data-theme="light"] {
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --surface-hover: #f1f3f6;
+      --code-bg: #f3f5f8;
+      --border: #e3e6ec;
+      --border-strong: #c8ceda;
+      --text: #12151c;
+      --text-secondary: #4c5565;
+      --text-muted: #7a8394;
+      --quote-bg: #f3f5f8;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .topbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      height: 34px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text-secondary);
+      font: inherit;
+      font-size: 13px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color .15s, color .15s, background .15s;
+    }
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+    .article {
+      margin-top: 24px;
+    }
+    .article > *:first-child { margin-top: 0; }
+    .article h3 {
+      margin: 28px 0 10px;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .article h3:first-child {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 0;
+    }
+    .article h4 {
+      margin: 20px 0 8px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .article p {
+      margin: 0 0 12px;
+      color: var(--text-secondary);
+    }
+    .article strong { color: var(--text); font-weight: 600; }
+    .article em { color: var(--text-secondary); }
+    .article ul, .article ol {
+      margin: 0 0 14px;
+      padding-left: 20px;
+      color: var(--text-secondary);
+    }
+    .article li { margin-bottom: 8px; }
+    .article li:last-child { margin-bottom: 0; }
+    .article blockquote {
+      margin: 14px 0;
+      padding: 12px 16px;
+      border-left: 2px solid var(--border-strong);
+      background: var(--quote-bg);
+      border-radius: 0 8px 8px 0;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+    .article hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 22px 0;
+    }
+    .article a {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .article figure {
+      margin: 16px 0;
+      padding: 0;
+    }
+    .article figure img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .article figcaption {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .article code {
+      font-family: var(--font-mono);
+      font-size: 0.87em;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      word-break: break-word;
+    }
+    .code-box {
+      margin: 12px 0 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--code-bg);
+      overflow: hidden;
+    }
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .code-lang {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .copy-btn {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-secondary);
+      font: inherit;
+      font-size: 12px;
+      padding: 2px 9px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--border-strong); color: var(--text); }
+    .code-box pre {
+      margin: 0;
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .code-box pre code {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      font-size: inherit;
+      word-break: normal;
+      white-space: pre;
+    }
+    .footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .footer a {
+      color: var(--text-secondary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .footer a:hover { color: var(--text); }
+    @media (max-width: 640px) {
+      .wrap { padding: 20px 14px 48px; }
+      .topbar { flex-direction: column; }
+      h1 { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div>
+        <div class="kicker">lillock · инструкция</div>
+        <h1>Уровень Steam: математика XP, бесплатные значки и карты</h1>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn-ghost" id="themeBtn">Светлая тема</button>
+        <a class="btn-ghost" href="https://funpay.com/users/18185027/" target="_blank" rel="noopener">FunPay ↗</a>
+      </div>
+    </header>
+    <main class="article">
+      <p>Гайд по прокачке уровня Steam: с точной математикой опыта, бесплатными способами на старт, правильным поиском дешевых значков и правилами безопасности при работе с ботами уровня.</p><h3>1. Точная математика: сколько значков нужно до нужного уровня</h3><p>Каждый обычный крафт значка дает ровно <strong>100 XP</strong>. Но цена каждого уровня в опыте растет каждые 10 уровней:</p><ul><li><strong>С 1 по 10 уровень:</strong> нужно по 100 XP за уровень (всего 10 значков с 0 до 10 уровня).</li><li><strong>С 11 по 20 уровень:</strong> по 200 XP за уровень (еще 20 значков, итого 30 значков с нуля до 20 уровня).</li><li><strong>С 21 по 30 уровень:</strong> по 300 XP за уровень (еще 30 значков, итого 60 значков с нуля до 30 уровня).</li><li><strong>Зачем вообще нужен уровень:</strong> каждые +10 уровней открывают +1 витрину в профиле и +5 мест в списке друзей (плюс повышается шанс выпадения бустер-паков карточек).</li></ul><h3>2. Бесплатные способы, которые многие пропускают</h3><ul><li><strong>Сезонный значок за Очки Steam (топ-способ без вложений):</strong> в Магазине очков Steam каждый сезон продается специальный значок на 40 уровней (1 уровень = 1 000 очков = 100 XP). Полная прокачка дает <strong>4 000 XP</strong>, что с нуля сразу поднимает аккаунт примерно до 22-23 уровня вообще без траты денег на карточки!</li><li><strong>Ивенты Steam (Next Fest и премия Steam Awards):</strong> во время фестивалей «Играм быть» и голосований за премию Steam можно получить значки на +100 XP бесплатно за пару кликов (просмотр ленты / номинация игр).</li><li><strong>Значок «Лидер сообщества»:</strong> Профиль → Значки → выполните простые задания (привязать телефон, загрузить скриншот, оценить работу в мастерской, оставить комментарий, выставить предмет на торговую площадку) и заберите легкие 200-500 XP.</li><li><strong>Выслуга лет и коллекция игр:</strong> 50 XP капают автоматически за каждый год жизни аккаунта, плюс опыт дается за количество купленных игр на аккаунте.</li></ul><h3>3. Как самому находить самые дешевые значки</h3><ul><li><strong>Через рейтинг цен сетов:</strong> откройте мониторинг цен наборов вроде <code>steam.tools/cards</code> или <code>steamcardexchange.net</code> (профиль и инвентарь Steam должны быть открытыми) и отсортируйте таблицу по столбцу Set Price (цена полного набора от самых дешевых). Так вы сразу увидите игры, где полный набор из 5 карточек стоит минимальных денег. Одну игру можно скрафтить до 5 раз (500 XP).</li><li><strong>Покупайте по ордерам (Buy Orders):</strong> не жмите «Купить сразу» по завышенной цене. Ставьте запрос на покупку на 5-15% ниже текущей витрины, за 5-10 минут ордера обычно закрываются и экономят до трети бюджета.</li><li><strong>Крафтите во время Зимней и Летней распродажи:</strong> во время двух главных распродаж за каждый крафт любого значка Steam дополнительно выдает бесплатную карточку события, которую можно сразу продать на площадке или скрафтить в значок распродажи (у него нет лимита в 5 уровней).</li></ul><h3>4. Боты обмена уровнями (TF2 ключи) и безопасность</h3><p>Если нужно быстро поднять 40-100+ уровень и лень скупать сотни карточек вручную, люди используют ботов уровня за ключи из TF2 (Mann Co. Supply Crate Key). Курс зависит от рыночной цены ключа TF2 и стоимости карт, обычно 1 ключ дает около 15-20+ готовых наборов (1 500 - 2 000+ XP).</p><p><strong>Правила безопасности, чтобы не потерять вещи:</strong></p><ul><li>Никогда не принимайте «пустые» обмены (где вы отдаете ключ просто так под обещание потом прислать карточки).</li><li>Карточки и ваш ключ всегда должны находиться в одном окне обмена 1-к-1 (бот сразу кладет все сеты в трейд).</li><li>Помните про ограничение: на аккаунтах, где еще не потрачено $5 в Steam, уровень заморожен на 0 и Торговая площадка закрыта.</li></ul>
+    </main>
+    <footer class="footer">
+      <span>Если инструкция помогла на практике, буду рада честному отзыву на FunPay.</span>
+      <a href="https://funpay.com/users/18185027/" target="_blank" rel="noopener">Магазин lillock ↗</a>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById("themeBtn");
+      function setTheme(t) {
+        root.setAttribute("data-theme", t);
+        btn.textContent = t === "dark" ? "Светлая тема" : "Тёмная тема";
+        localStorage.setItem("lillock_theme", t);
+      }
+      setTheme(localStorage.getItem("lillock_theme") || "dark");
+      btn.addEventListener("click", () => setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+      document.querySelectorAll("[data-copy]").forEach((cb) => {
+        cb.addEventListener("click", function () {
+          const code = this.closest(".code-box").querySelector("code").textContent;
+          navigator.clipboard.writeText(code).then(() => {
+            cb.textContent = "Скопировано ✓";
+            setTimeout(() => (cb.textContent = "Копировать"), 1400);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

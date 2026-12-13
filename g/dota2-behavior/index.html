@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Гайд: Как поднять порядочность и вежливость до 12.000 в Dota 2 · lillock</title>
+  <style>
+    :root {
+      --bg: #0b0c0f;
+      --surface: #111318;
+      --surface-hover: #161920;
+      --code-bg: #151821;
+      --border: #222631;
+      --border-strong: #323846;
+      --text: #eceef2;
+      --text-secondary: #a2aab8;
+      --text-muted: #6c7484;
+      --quote-bg: #13161e;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+    }
+    html[data-theme="light"] {
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --surface-hover: #f1f3f6;
+      --code-bg: #f3f5f8;
+      --border: #e3e6ec;
+      --border-strong: #c8ceda;
+      --text: #12151c;
+      --text-secondary: #4c5565;
+      --text-muted: #7a8394;
+      --quote-bg: #f3f5f8;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .topbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      height: 34px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text-secondary);
+      font: inherit;
+      font-size: 13px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color .15s, color .15s, background .15s;
+    }
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+    .article {
+      margin-top: 24px;
+    }
+    .article > *:first-child { margin-top: 0; }
+    .article h3 {
+      margin: 28px 0 10px;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .article h3:first-child {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 0;
+    }
+    .article h4 {
+      margin: 20px 0 8px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .article p {
+      margin: 0 0 12px;
+      color: var(--text-secondary);
+    }
+    .article strong { color: var(--text); font-weight: 600; }
+    .article em { color: var(--text-secondary); }
+    .article ul, .article ol {
+      margin: 0 0 14px;
+      padding-left: 20px;
+      color: var(--text-secondary);
+    }
+    .article li { margin-bottom: 8px; }
+    .article li:last-child { margin-bottom: 0; }
+    .article blockquote {
+      margin: 14px 0;
+      padding: 12px 16px;
+      border-left: 2px solid var(--border-strong);
+      background: var(--quote-bg);
+      border-radius: 0 8px 8px 0;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+    .article hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 22px 0;
+    }
+    .article a {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .article figure {
+      margin: 16px 0;
+      padding: 0;
+    }
+    .article figure img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .article figcaption {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .article code {
+      font-family: var(--font-mono);
+      font-size: 0.87em;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      word-break: break-word;
+    }
+    .code-box {
+      margin: 12px 0 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--code-bg);
+      overflow: hidden;
+    }
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .code-lang {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .copy-btn {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-secondary);
+      font: inherit;
+      font-size: 12px;
+      padding: 2px 9px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--border-strong); color: var(--text); }
+    .code-box pre {
+      margin: 0;
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .code-box pre code {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      font-size: inherit;
+      word-break: normal;
+      white-space: pre;
+    }
+    .footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .footer a {
+      color: var(--text-secondary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .footer a:hover { color: var(--text); }
+    @media (max-width: 640px) {
+      .wrap { padding: 20px 14px 48px; }
+      .topbar { flex-direction: column; }
+      h1 { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div>
+        <div class="kicker">lillock · инструкция</div>
+        <h1>Гайд: Как поднять порядочность и вежливость до 12.000 в Dota 2</h1>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn-ghost" id="themeBtn">Светлая тема</button>
+        <a class="btn-ghost" href="https://funpay.com/users/18185027/" target="_blank" rel="noopener">FunPay ↗</a>
+      </div>
+    </header>
+    <main class="article">
+      <p>В этом гайде собраны все рабочие правила по системам <strong>Порядочности (Behavior Score)</strong> и <strong>Вежливости (Communication Score)</strong> в Dota 2. Проверено на практике: если соблюдать эти пункты, за каждые 15 матчей спокойно прибавляется по <strong>400-800 баллов</strong> и аккаунт без проблем выбирается со дна.</p><h3>1. Как обновляется порядочность и какие есть пороги</h3><p>Оба рейтинга пересчитываются блоками по <strong>15 игр</strong> (сразу снимают только за лив или АФК). Разделены они так:</p><ul><li><strong>Порядочность (Behavior Score):</strong> влияет на подбор команды, доступ к рейтингу, паузам и Патрулю.</li><li><strong>Вежливость (Communication Score):</strong> отвечает за текстовый и голосовой чат, пинги, типсы, рисование на миникарте и фразы.</li></ul><p><strong>Основные ограничения по цифрам:</strong></p><ul><li><strong>Ниже 3 000:</strong> по порядочности закрывается поиск рейтинговых игр (Ranked). По вежливости все пинги и колесо фраз уходят на кулдаун 30 секунд, а любой чат закрыт.</li><li><strong>От 6 000:</strong> открывается текстовый чат (до 6 000 писать нельзя).</li><li><strong>Ниже 7 000:</strong> не работают типсы и запрос тренера.</li><li><strong>От 8 000:</strong> появляется голосовой чат (ниже 8 000 микрофон отключен).</li><li><strong>10 000 - 12 000:</strong> открыто вообще все, включая пинги по скиллам союзников и тренерство.</li></ul><h3>2. Как не ловить лишние репорты и где искать пати</h3><p>Чаще всего рейтинг падает из-за тильта тиммейтов после слитых драк, даже если Вы играли нормально. Чтобы репорты не засчитывались:</p><ul><li><strong>1. Выключите чат в настройках:</strong> зайдите в Настройки → Сообщество → Чат и поставьте «Без звука» (или «Только друзья»).</li><li><strong>2. Не пишите и не говорите вообще ничего:</strong> если у Вас ниже 10 000, держите полную тишину всю игру (0 сообщений в чат и 0 нажатий на войс). Когда за матч Вы не сказали ни слова, система сама откидывает жалобы на токсичность.</li><li><strong>3. Играйте в фулл-пати из 5 человек:</strong> репорты от своих тиммейтов по группе не работают. Найти спокойную пати на отмыв можно прямо в клиенте Доты: откройте поиск региональных чатов и введите «Порядочность», «Behavior» или «Отмыв».</li></ul><h3>3. Turbo или обычный All Pick: что лучше?</h3><p>Разница по времени между режимами:</p><ul><li><strong>Обычный Unranked All Pick:</strong> дает примерно в 2 раза больше плюса за одну игру, чем Turbo. Если играете в соло и хотите выжать максимум за 15 матчей, выбирайте его.</li><li><strong>Turbo:</strong> дает половину от обычного матча, но и длится 15-20 минут вместо 45. Если считать по часам, выходит примерно то же самое, а в полной группе из 5 человек 15 игр в Turbo реально закрыть за один вечер.</li><li><strong>Рейтинг (Ranked) ниже 7 000:</strong> лучше туда вообще не заходить, пока поднимаете рейтинг, там репорты летят за любую мелочь.</li></ul><h3>4. На ком играть, чтобы меньше хейтили</h3><p>На керри и миде к Вам всегда больше всего вопросов после каждой смерти. Проще и спокойнее всего апаться на саппортах:</p><ul><li><strong>Роли:</strong> 4 или 5 позиция.</li><li><strong>Спокойные герои с хорошим импактом:</strong> Treant Protector, Abaddon, Omniknight, Ogre Magi, Warlock, Dazzle, Lich, Jakiro, Crystal Maiden.</li><li><strong>Делайте стаки и ставьте варды:</strong> старайтесь сделать хотя бы 3-5 стаков лесных крипов за игру («Camps Stacked»), покупайте варды/дасты по кд и подсейвливайте коров.</li><li><strong>Забирайте объекты вместе с командой:</strong> не забывайте про руны мудрости, лотусы и Терзателя. Когда тиммейты видят, что Вы помогаете по карте, желания кидать репорт почти не возникает.</li></ul><h3>5. Как случайно не попасть в Патруль (Overwatch)</h3><p>На низкой порядочности в Патруль иногда отправляют просто со злости, поэтому не давайте повода при просмотре реплея:</p><ul><li>Никогда не ломайте шмотки, не покупайте по несколько сапогов или Shadow Amulet.</li><li>Не выкупайте все варды, чтобы поставить их на базе.</li><li>Не вставайте АФК на фонтане или в лесу, даже если враги уже ломают трон, просто доигрывайте до конца.</li></ul><h3>6. Похвалы и защита от случайных ливов</h3><ul><li><strong>Ставьте лайки сами:</strong> не просите похвалы в чате (это часто раздражает людей и дает обратный эффект). В конце игры просто прожмите похвалу всем 4 союзникам, многие на автомате нажмут в ответ.</li><li><strong>Следите за интернетом и клиентом:</strong> один лив (Abandon) сразу снимает 500-1000 порядочности. Если игра иногда крашится, заранее проверьте целостность файлов в Steam.</li><li><strong>Без скрытой токсичности:</strong> не спамьте пингами по способностям союзников, не ставьте паузы после киллов и не кидайте саркастичные типсы.</li></ul><p>Если отыграть так 2-3 цикла (примерно 30-45 матчей), рейтинг спокойно вернется к <strong>10 000 - 12 000</strong>.</p>
+    </main>
+    <footer class="footer">
+      <span>Если инструкция помогла на практике, буду рада честному отзыву на FunPay.</span>
+      <a href="https://funpay.com/users/18185027/" target="_blank" rel="noopener">Магазин lillock ↗</a>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById("themeBtn");
+      function setTheme(t) {
+        root.setAttribute("data-theme", t);
+        btn.textContent = t === "dark" ? "Светлая тема" : "Тёмная тема";
+        localStorage.setItem("lillock_theme", t);
+      }
+      setTheme(localStorage.getItem("lillock_theme") || "dark");
+      btn.addEventListener("click", () => setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+      document.querySelectorAll("[data-copy]").forEach((cb) => {
+        cb.addEventListener("click", function () {
+          const code = this.closest(".code-box").querySelector("code").textContent;
+          navigator.clipboard.writeText(code).then(() => {
+            cb.textContent = "Скопировано ✓";
+            setTimeout(() => (cb.textContent = "Копировать"), 1400);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

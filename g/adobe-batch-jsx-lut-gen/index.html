@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adobe Premiere / AE / Photoshop: Пак .JSX скриптов + Python-генератор 3D LUT (.CUBE) · lillock</title>
+  <style>
+    :root {
+      --bg: #0b0c0f;
+      --surface: #111318;
+      --surface-hover: #161920;
+      --code-bg: #151821;
+      --border: #222631;
+      --border-strong: #323846;
+      --text: #eceef2;
+      --text-secondary: #a2aab8;
+      --text-muted: #6c7484;
+      --quote-bg: #13161e;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+    }
+    html[data-theme="light"] {
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --surface-hover: #f1f3f6;
+      --code-bg: #f3f5f8;
+      --border: #e3e6ec;
+      --border-strong: #c8ceda;
+      --text: #12151c;
+      --text-secondary: #4c5565;
+      --text-muted: #7a8394;
+      --quote-bg: #f3f5f8;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .topbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      height: 34px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text-secondary);
+      font: inherit;
+      font-size: 13px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color .15s, color .15s, background .15s;
+    }
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+    .article {
+      margin-top: 24px;
+    }
+    .article > *:first-child { margin-top: 0; }
+    .article h3 {
+      margin: 28px 0 10px;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .article h3:first-child {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 0;
+    }
+    .article h4 {
+      margin: 20px 0 8px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .article p {
+      margin: 0 0 12px;
+      color: var(--text-secondary);
+    }
+    .article strong { color: var(--text); font-weight: 600; }
+    .article em { color: var(--text-secondary); }
+    .article ul, .article ol {
+      margin: 0 0 14px;
+      padding-left: 20px;
+      color: var(--text-secondary);
+    }
+    .article li { margin-bottom: 8px; }
+    .article li:last-child { margin-bottom: 0; }
+    .article blockquote {
+      margin: 14px 0;
+      padding: 12px 16px;
+      border-left: 2px solid var(--border-strong);
+      background: var(--quote-bg);
+      border-radius: 0 8px 8px 0;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+    .article hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 22px 0;
+    }
+    .article a {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .article figure {
+      margin: 16px 0;
+      padding: 0;
+    }
+    .article figure img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .article figcaption {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .article code {
+      font-family: var(--font-mono);
+      font-size: 0.87em;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      word-break: break-word;
+    }
+    .code-box {
+      margin: 12px 0 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--code-bg);
+      overflow: hidden;
+    }
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .code-lang {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .copy-btn {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-secondary);
+      font: inherit;
+      font-size: 12px;
+      padding: 2px 9px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--border-strong); color: var(--text); }
+    .code-box pre {
+      margin: 0;
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .code-box pre code {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      font-size: inherit;
+      word-break: normal;
+      white-space: pre;
+    }
+    .footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .footer a {
+      color: var(--text-secondary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .footer a:hover { color: var(--text); }
+    @media (max-width: 640px) {
+      .wrap { padding: 20px 14px 48px; }
+      .topbar { flex-direction: column; }
+      h1 { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div>
+        <div class="kicker">lillock · инструкция</div>
+        <h1>Adobe Premiere / AE / Photoshop: Пак .JSX скриптов + Python-генератор 3D LUT (.CUBE)</h1>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn-ghost" id="themeBtn">Светлая тема</button>
+        <a class="btn-ghost" href="https://funpay.com/users/18185027/" target="_blank" rel="noopener">FunPay ↗</a>
+      </div>
+    </header>
+    <main class="article">
+      <p>Сборник для монтажёров и дизайнеров: автономный Python-генератор 3D LUT (.cube 33x33x33) для Premiere Pro / After Effects / CapCut / DaVinci + пакетный ExtendScript (.JSX) для Adobe Photoshop.</p><h3>1. Скрипт Photoshop: Batch_Resize_sRGB_Export.jsx (Пакетный экспорт папки)</h3><p>Автоматически открывает все PNG/JPG/PSD из выбранной папки, переводит в sRGB, масштабирует по длинной стороне до 1600 px и сохраняет чистые JPG (качество 10) в подпапку /export_jpg.</p><div class="code-box"><div class="code-head"><span class="code-lang">Код</span><button type="button" class="copy-btn" data-copy>Копировать</button></div><pre><code>// Batch_Resize_sRGB_Export.jsx - Adobe Photoshop
+#target photoshop
+(function () {
+  var inFolder = Folder.selectDialog(&#x27;Выберите папку с исходниками&#x27;);
+  if (!inFolder) return;
+  var outFolder = new Folder(inFolder.fsName + &#x27;/export_jpg&#x27;);
+  if (!outFolder.exists) outFolder.create();
+  var files = inFolder.getFiles(/\.(jpg|jpeg|png|webp|psd)$/i);
+  var maxSide = 1600;
+  var oldUnits = app.preferences.rulerUnits;
+  app.preferences.rulerUnits = Units.PIXELS;
+  for (var i = 0; i &lt; files.length; i++) {
+    if (!(files[i] instanceof File)) continue;
+    var doc = app.open(files[i]);
+    try { doc.convertProfile(&#x27;sRGB IEC61966-2.1&#x27;, Intent.RELATIVECOLORIMETRIC, true, false); } catch (e) {}
+    var w = doc.width.as(&#x27;px&#x27;), h = doc.height.as(&#x27;px&#x27;);
+    if (Math.max(w, h) &gt; maxSide) {
+      if (w &gt;= h) doc.resizeImage(UnitValue(maxSide, &#x27;px&#x27;), null, null, ResampleMethod.BICUBICSHARPER);
+      else doc.resizeImage(null, UnitValue(maxSide, &#x27;px&#x27;), null, ResampleMethod.BICUBICSHARPER);
+    }
+    var opts = new JPEGSaveOptions();
+    opts.quality = 10;
+    var base = decodeURI(files[i].name).replace(/\.[^\.]+$/, &#x27;&#x27;);
+    doc.saveAs(new File(outFolder.fsName + &#x27;/&#x27; + base + &#x27;.jpg&#x27;), opts, true, Extension.LOWERCASE);
+    doc.close(SaveOptions.DONOTSAVECHANGES);
+  }
+  app.preferences.rulerUnits = oldUnits;
+  alert(&#x27;Готово! Обработано файлов: &#x27; + files.length);
+})();</code></pre></div><h3>2. Python-генератор 3D LUT (.CUBE 33x33x33) без сторонних библиотек</h3><p>Сохраните файл make_luts.py и запустите `python make_luts.py` - он сразу создаст 4 готовых .cube фильтра (TealOrange_Cinema.cube, Dark_Moody.cube, Warm_Vlog.cube, Crisp_Rec709.cube), совместимых с CapCut, Premiere Pro, After Effects и DaVinci Resolve.</p><div class="code-box"><div class="code-head"><span class="code-lang">Код</span><button type="button" class="copy-btn" data-copy>Копировать</button></div><pre><code>import os, math
+
+def clamp(x): return max(0.0, min(1.0, x))
+
+def s_curve(x, k=1.25):
+    x = clamp(x)
+    return clamp(0.5 + (x - 0.5) * k - 0.08 * math.sin(2 * math.pi * x))
+
+def write_cube(fname, title, fn, size=33):
+    with open(fname, &#x27;w&#x27;, encoding=&#x27;utf-8&#x27;) as f:
+        f.write(f&#x27;TITLE &quot;{title}&quot;\nLUT_3D_SIZE {size}\n&#x27;)
+        for b_i in range(size):
+            b = b_i / (size - 1)
+            for g_i in range(size):
+                g = g_i / (size - 1)
+                for r_i in range(size):
+                    r = r_i / (size - 1)
+                    rr, gg, bb = fn(r, g, b)
+                    f.write(f&#x27;{clamp(rr):.6f} {clamp(gg):.6f} {clamp(bb):.6f}\n&#x27;)
+
+def teal_orange(r, g, b):
+    l = 0.2126*r + 0.7152*g + 0.0722*b
+    sh = 1.0 - l
+    hi = l
+    r2 = s_curve(r + hi*0.09 - sh*0.05, 1.18)
+    g2 = s_curve(g + sh*0.03 + hi*0.02, 1.15)
+    b2 = s_curve(b + sh*0.10 - hi*0.08, 1.18)
+    return r2, g2, b2
+
+def dark_moody(r, g, b):
+    return s_curve(r*0.95+0.02, 1.30), s_curve(g*0.94+0.02, 1.28), s_curve(b*0.98+0.03, 1.26)
+
+def warm_vlog(r, g, b):
+    return s_curve(r*1.04+0.02, 1.10), s_curve(g*1.01+0.01, 1.08), s_curve(b*0.93+0.02, 1.06)
+
+def crisp_rec709(r, g, b):
+    return s_curve(r, 1.14), s_curve(g, 1.14), s_curve(b, 1.14)
+
+os.makedirs(&#x27;LUTs_Output&#x27;, exist_ok=True)
+for name, fn in [(&#x27;TealOrange_Cinema&#x27;, teal_orange), (&#x27;Dark_Moody&#x27;, dark_moody), (&#x27;Warm_Vlog&#x27;, warm_vlog), (&#x27;Crisp_Rec709&#x27;, crisp_rec709)]:
+    write_cube(os.path.join(&#x27;LUTs_Output&#x27;, name + &#x27;.cube&#x27;), name, fn)
+print(&#x27;Done! Created 4 .cube files in ./LUTs_Output&#x27;)</code></pre></div><p>Поддержка: если возникнут вопросы по запуску скриптов, напишите в чат FunPay.</p>
+    </main>
+    <footer class="footer">
+      <span>Если инструкция помогла на практике, буду рада честному отзыву на FunPay.</span>
+      <a href="https://funpay.com/users/18185027/" target="_blank" rel="noopener">Магазин lillock ↗</a>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById("themeBtn");
+      function setTheme(t) {
+        root.setAttribute("data-theme", t);
+        btn.textContent = t === "dark" ? "Светлая тема" : "Тёмная тема";
+        localStorage.setItem("lillock_theme", t);
+      }
+      setTheme(localStorage.getItem("lillock_theme") || "dark");
+      btn.addEventListener("click", () => setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+      document.querySelectorAll("[data-copy]").forEach((cb) => {
+        cb.addEventListener("click", function () {
+          const code = this.closest(".code-box").querySelector("code").textContent;
+          navigator.clipboard.writeText(code).then(() => {
+            cb.textContent = "Скопировано ✓";
+            setTimeout(() => (cb.textContent = "Копировать"), 1400);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мир Танков (WoT): Настройка миникарты, прицела и перков экипажа · lillock</title>
+  <style>
+    :root {
+      --bg: #0b0c0f;
+      --surface: #111318;
+      --surface-hover: #161920;
+      --code-bg: #151821;
+      --border: #222631;
+      --border-strong: #323846;
+      --text: #eceef2;
+      --text-secondary: #a2aab8;
+      --text-muted: #6c7484;
+      --quote-bg: #13161e;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+    }
+    html[data-theme="light"] {
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --surface-hover: #f1f3f6;
+      --code-bg: #f3f5f8;
+      --border: #e3e6ec;
+      --border-strong: #c8ceda;
+      --text: #12151c;
+      --text-secondary: #4c5565;
+      --text-muted: #7a8394;
+      --quote-bg: #f3f5f8;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .topbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      height: 34px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text-secondary);
+      font: inherit;
+      font-size: 13px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color .15s, color .15s, background .15s;
+    }
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+    .article {
+      margin-top: 24px;
+    }
+    .article > *:first-child { margin-top: 0; }
+    .article h3 {
+      margin: 28px 0 10px;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .article h3:first-child {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 0;
+    }
+    .article h4 {
+      margin: 20px 0 8px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .article p {
+      margin: 0 0 12px;
+      color: var(--text-secondary);
+    }
+    .article strong { color: var(--text); font-weight: 600; }
+    .article em { color: var(--text-secondary); }
+    .article ul, .article ol {
+      margin: 0 0 14px;
+      padding-left: 20px;
+      color: var(--text-secondary);
+    }
+    .article li { margin-bottom: 8px; }
+    .article li:last-child { margin-bottom: 0; }
+    .article blockquote {
+      margin: 14px 0;
+      padding: 12px 16px;
+      border-left: 2px solid var(--border-strong);
+      background: var(--quote-bg);
+      border-radius: 0 8px 8px 0;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+    .article hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 22px 0;
+    }
+    .article a {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .article figure {
+      margin: 16px 0;
+      padding: 0;
+    }
+    .article figure img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .article figcaption {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .article code {
+      font-family: var(--font-mono);
+      font-size: 0.87em;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      word-break: break-word;
+    }
+    .code-box {
+      margin: 12px 0 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--code-bg);
+      overflow: hidden;
+    }
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .code-lang {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .copy-btn {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-secondary);
+      font: inherit;
+      font-size: 12px;
+      padding: 2px 9px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--border-strong); color: var(--text); }
+    .code-box pre {
+      margin: 0;
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .code-box pre code {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      font-size: inherit;
+      word-break: normal;
+      white-space: pre;
+    }
+    .footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .footer a {
+      color: var(--text-secondary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .footer a:hover { color: var(--text); }
+    @media (max-width: 640px) {
+      .wrap { padding: 20px 14px 48px; }
+      .topbar { flex-direction: column; }
+      h1 { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div>
+        <div class="kicker">lillock · инструкция</div>
+        <h1>Мир Танков (WoT): Настройка миникарты, прицела и перков экипажа</h1>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn-ghost" id="themeBtn">Светлая тема</button>
+        <a class="btn-ghost" href="https://funpay.com/users/18185027/" target="_blank" rel="noopener">FunPay ↗</a>
+      </div>
+    </header>
+    <main class="article">
+      <p>Правильно настроенный клиент в Мире Танков (WoT) напрямую добавляет +300-500 среднего урона и спасает от глупых смертей без лишних модов. Ниже - пошаговые настройки клиента: круги миникарты, чистый прицел, серверный маркер и грамотный порядок перков по классам техники.</p><h3>1. Настройка миникарты (главный источник информации в бою)</h3><ul><li><strong>Включите все 3 круга радиусов:</strong> Зона вашего обзора (зелёный - реальная дистанция, на которой вы светите с текущим экипажем и оптикой), Максимальный радиус обнаружения 445 м (белый - дальше этой черты танки вообще не засвечиваются, обзор свыше 445 м просто режет чужую маскировку), Квадрат/круг отрисовки 564 м (жёлтый - предел прорисовки уже засвеченных врагов).</li><li><strong>Последняя позиция врага и ХП на карте:</strong> обязательно включите «Отображать индикаторы прочности техники» и «Расширенные подсказки / Последние позиции противников». вы будете сразу видеть шотные танки и недоигранные фланги.</li><li><strong>Размер карты:</strong> увеличьте миникарту кнопкой «+» на 2-3 шага (примерно на четверть высоты экрана) - на неё нужно смотреть каждые 5-10 секунд.</li></ul><h3>2. Прицел, динамическая камера и серверный маркер</h3><ul><li><strong>Динамическая камера и эффекты в снайперском прицеле:</strong> снимите галочки «Динамическая камера» и «Включить эффекты в снайперском режиме» - экран перестанет подпрыгивать и затемняться при выстреле и попадании.</li><li><strong>Индикатор бронепробития («светофор»):</strong> полезно выбрать в центральном маркере вариант с индикацией бронепробития. НО помните: стандартный маркер НЕ учитывает разницу нормализации в динамике и экраны/углы с задержкой - всегда смотрите на сам наклон бронеплиты.</li><li><strong>Серверный прицел:</strong> если ваш пинг выше 50-60 мс или сервер лагает, включите серверный прицел в Настройках → Игра (либо держите включённым постоянно, чтобы видеть реальное положение ствола на сервере).</li><li><strong>Красный контур за препятствиями и аркадная камера:</strong> включите упрощённый чёткий контур и поставьте «Отдаление камеры» чуть шире стандарта - проще контролировать выезд врага из-за угла.</li></ul><h3>3. Порядок перков экипажа по классам (без потери опыта)</h3><p>В текущих версиях игры базовая «лампочка» командира (Шестое чувство) работает по умолчанию и больше не занимает первый слот перков. Собирайте экипаж по приоритетам:</p><ul><li><strong>Тяжёлые танки (ТТ):</strong> 1) Ремонт всем членам экипажа (без ремонта вы умираете на первом сбитом катке), 2) Боевое братство всем, 3) Стабилизация и живучесть (Плавный ход, Плавный поворот башни, Бесконтактная боеукладка / Пожаротушение, Интуиция заряжающему).</li><li><strong>Средние танки (СТ):</strong> 1) Ремонт + Маскировка (или Ремонт первым, Маскировка вторым на картонных СТ), 2) Боевое братство, 3) Обзор командиру/радисту (Орлиный глаз + Радиоперехват) + Интуиция (быстро переключать ББ/Голду/Фугас) + Плавный ход.</li><li><strong>Лёгкие танки (ЛТ):</strong> 1) Маскировка 100% всем (обязательно первой!), 2) Боевое братство, 3) Обзор (Радиоперехват, Орлиный глаз) + Ремонт / Плавный ход.</li><li><strong>ПТ-САУ:</strong> для кустовых - 1) Маскировка, 2) Боевое братство, 3) Ремонт/Обзор/Плавный поворот; для штурмовых с бронёй - как на ТТ (Ремонт в приоритете).</li></ul><h3>4. Слоты расходников и база оборудования</h3><ul><li><strong>Слот №4 и №5:</strong> поставьте Малый ремкомплект на клавишу «5» (или «4») - чтобы чинить сбитую гусеницу мгновенным двойным нажатием «5-5» (или «4-4»), не отрывая взгляд от врага.</li><li><strong>Интуиция + 2 типа снарядов:</strong> прокачанный перк «Интуиция» позволяет за ~2 секунды менять ББ на голду или фугас под тонкую цель без полной перезарядки.</li></ul>
+    </main>
+    <footer class="footer">
+      <span>Если инструкция помогла на практике, буду рада честному отзыву на FunPay.</span>
+      <a href="https://funpay.com/users/18185027/" target="_blank" rel="noopener">Магазин lillock ↗</a>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById("themeBtn");
+      function setTheme(t) {
+        root.setAttribute("data-theme", t);
+        btn.textContent = t === "dark" ? "Светлая тема" : "Тёмная тема";
+        localStorage.setItem("lillock_theme", t);
+      }
+      setTheme(localStorage.getItem("lillock_theme") || "dark");
+      btn.addEventListener("click", () => setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+      document.querySelectorAll("[data-copy]").forEach((cb) => {
+        cb.addEventListener("click", function () {
+          const code = this.closest(".code-box").querySelector("code").textContent;
+          navigator.clipboard.writeText(code).then(() => {
+            cb.textContent = "Скопировано ✓";
+            setTimeout(() => (cb.textContent = "Копировать"), 1400);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

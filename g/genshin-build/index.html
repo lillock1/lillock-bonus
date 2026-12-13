@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Genshin Impact: План прокачки аккаунта, смола и крит-баланс · lillock</title>
+  <style>
+    :root {
+      --bg: #0b0c0f;
+      --surface: #111318;
+      --surface-hover: #161920;
+      --code-bg: #151821;
+      --border: #222631;
+      --border-strong: #323846;
+      --text: #eceef2;
+      --text-secondary: #a2aab8;
+      --text-muted: #6c7484;
+      --quote-bg: #13161e;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+    }
+    html[data-theme="light"] {
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --surface-hover: #f1f3f6;
+      --code-bg: #f3f5f8;
+      --border: #e3e6ec;
+      --border-strong: #c8ceda;
+      --text: #12151c;
+      --text-secondary: #4c5565;
+      --text-muted: #7a8394;
+      --quote-bg: #f3f5f8;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .topbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      height: 34px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text-secondary);
+      font: inherit;
+      font-size: 13px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color .15s, color .15s, background .15s;
+    }
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+    .article {
+      margin-top: 24px;
+    }
+    .article > *:first-child { margin-top: 0; }
+    .article h3 {
+      margin: 28px 0 10px;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .article h3:first-child {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 0;
+    }
+    .article h4 {
+      margin: 20px 0 8px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .article p {
+      margin: 0 0 12px;
+      color: var(--text-secondary);
+    }
+    .article strong { color: var(--text); font-weight: 600; }
+    .article em { color: var(--text-secondary); }
+    .article ul, .article ol {
+      margin: 0 0 14px;
+      padding-left: 20px;
+      color: var(--text-secondary);
+    }
+    .article li { margin-bottom: 8px; }
+    .article li:last-child { margin-bottom: 0; }
+    .article blockquote {
+      margin: 14px 0;
+      padding: 12px 16px;
+      border-left: 2px solid var(--border-strong);
+      background: var(--quote-bg);
+      border-radius: 0 8px 8px 0;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+    .article hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 22px 0;
+    }
+    .article a {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .article figure {
+      margin: 16px 0;
+      padding: 0;
+    }
+    .article figure img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .article figcaption {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .article code {
+      font-family: var(--font-mono);
+      font-size: 0.87em;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      word-break: break-word;
+    }
+    .code-box {
+      margin: 12px 0 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--code-bg);
+      overflow: hidden;
+    }
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .code-lang {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .copy-btn {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-secondary);
+      font: inherit;
+      font-size: 12px;
+      padding: 2px 9px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--border-strong); color: var(--text); }
+    .code-box pre {
+      margin: 0;
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .code-box pre code {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      font-size: inherit;
+      word-break: normal;
+      white-space: pre;
+    }
+    .footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .footer a {
+      color: var(--text-secondary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .footer a:hover { color: var(--text); }
+    @media (max-width: 640px) {
+      .wrap { padding: 20px 14px 48px; }
+      .topbar { flex-direction: column; }
+      h1 { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div>
+        <div class="kicker">lillock · инструкция</div>
+        <h1>Genshin Impact: План прокачки аккаунта, смола и крит-баланс</h1>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn-ghost" id="themeBtn">Светлая тема</button>
+        <a class="btn-ghost" href="https://funpay.com/users/18185027/" target="_blank" rel="noopener">FunPay ↗</a>
+      </div>
+    </header>
+    <main class="article">
+      <p>Понятный план развития аккаунта в Genshin Impact, чтобы вы не сливали хрупкую смолу впустую и быстрее собрали сильные отряды для Витой Бездны и Театра Воображариум. Все актуальные лимиты, приоритеты по рангам приключений (AR) и подбор статов без лишней теории.</p><h3>1. Лимиты смолы и план трат по рангам приключений (AR)</h3><p>Базовый лимит первородной смолы в игре - 200 единиц (восстанавливается 1 смола за 8 минут). В инвентаре можно хранить до 5 штук Густой смолы (по 40 смолы за крафт - как раз забирает полный кап 200 смолы за один заход).</p><ul><li><strong>AR 1-35 (ранний старт):</strong> тратьте смолу только на цветы опыта (Синие артерии), Мору (Жёлтые) и мировых боссов для возвышения 2-4 основных персонажей. Хрупкую смолу не трогайте вообще!</li><li><strong>AR 35-45 (подготовка базы):</strong> докачивайте оружие и таланты до текущего максимума, фармите материалы возвышения и 3 еженедельных боссов (на первые 3 босса в неделю действует скидка 30 смолы вместо 60). В данжи артефактов всё ещё не ходим - тратьте только то, что упало с боссов и сундуков (Берсерк, Инструктор, Конец гладиатора).</li><li><strong>AR 45+ (гарант 5★ артефактов):</strong> открывается последний уровень подземелий со 100% выпадением минимум одного 5★ артефакта за заход. Вот здесь и начинайте тратить накопленную хрупкую смолу.</li></ul><h3>2. Жёсткий порядок прокачки одного персонажа (дешевле всего)</h3><ol><li><strong>Оружие до 90 уровня:</strong> даёт самый дешёвый и 100% гарантированный прирост базовой атаки и доп. стата без рандома.</li><li><strong>Ключевые кнопки талантов до 8-9 уровня:</strong> качайте только то, чем персонаж реально бьёт (ульта/ешка для саб-ДД и саппортов, обычная атака для керри вроде Ху Тао/Арлекино/Странника). Короны (10 ур.) отдавайте только любимым мейн-ДД.</li><li><strong>Уровень персонажа до 80/90 (возвышение 6):</strong> обычным критовым ДД достаточно 80/90; а персонажам от Дендро/Анемо реакций (Куки Синобу, Тома, Нахида, Кадзуха, Нилу) нужен строго 90-й уровень - урон Вегетации, Цветения и Рассеивания напрямую зависит от уровня персонажа.</li><li><strong>Фарм артефактов в универсальных данжах:</strong> ходите туда, где полезны ОБА сета (Эмблема рассечённой судьбы + Симэнава, Воспоминания дремучего леса + Позолоченные сны, Охотник Сумеречного двора + Золотая труппа, Обсидиановый фолиант + Свиток героя).</li></ol><h3>3. Правило критов 1:2, основные статы и восстановление энергии (ВЭ)</h3><ul><li><strong>Золотое соотношение КШ к КУ:</strong> держите баланс примерно 1:2 (например, 60% КШ / 120% КУ, 70% КШ / 140% КУ, 80% КШ / 160% КУ). Нет смысла иметь 220% крит. урона при 35% крит. шанса - половина ударов просто не критует.</li><li><strong>Мейнстаты артефактов для обычного ДД:</strong> Часы - % Атаки (или % HP/% Защиты для скейлеров вроде Нёвиллета/Е Лань/Итто), Кубок - Бонус элементального урона, Корона - Крит. шанс или Крит. урон (добирайте то, чего не хватает до 1:2).</li><li><strong>Восстановление энергии (ВЭ / ER) - важнее критов для саппортов:</strong> если Беннет, Син Цю, Сян Лин или Фурина не ультуют по откату в каждой ротации, команда теряет больше половины урона. Цель для саппортов от ульты обычно 180-220% ВЭ (или ~160% с оружием Фавония в отряде).</li></ul><h3>4. Подбор реакций, перекрафт и Освящённый эликсир</h3><ul><li><strong>Реакции Пар / Таяние (Пиро + Гидро / Крио):</strong> умножают урон тычки - здесь важны КШ, КУ, АТК и немного Мастерства стихий (100-200 МС).</li><li><strong>Вегетация (Дендро + Гидро + Электро в триггере) и Стимуляция:</strong> дёшево собираются даже со средними кусками! В Вегетации триггеру (например, Куки Синобу или Райдэн в МС) криты вообще не нужны - только 90 уровень и 850-1000+ Мастерства стихий во всех слотах.</li><li><strong>Мистическое подношение и Освящённый эликсир:</strong> мусорные 5★ куски не скармливайте в опыт сразу - переплавляйте их в Алхимическом верстаке в нужные старые сеты (Изумрудная тень, Знать, Эмблема). А редкий Освящённый эликсир в Преобразователе артефактов тратьте только на Кубок стихии или Часы с двойным критом - там шанс выбить нужное в данже самый низкий.</li></ul>
+    </main>
+    <footer class="footer">
+      <span>Если инструкция помогла на практике, буду рада честному отзыву на FunPay.</span>
+      <a href="https://funpay.com/users/18185027/" target="_blank" rel="noopener">Магазин lillock ↗</a>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById("themeBtn");
+      function setTheme(t) {
+        root.setAttribute("data-theme", t);
+        btn.textContent = t === "dark" ? "Светлая тема" : "Тёмная тема";
+        localStorage.setItem("lillock_theme", t);
+      }
+      setTheme(localStorage.getItem("lillock_theme") || "dark");
+      btn.addEventListener("click", () => setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+      document.querySelectorAll("[data-copy]").forEach((cb) => {
+        cb.addEventListener("click", function () {
+          const code = this.closest(".code-box").querySelector("code").textContent;
+          navigator.clipboard.writeText(code).then(() => {
+            cb.textContent = "Скопировано ✓";
+            setTimeout(() => (cb.textContent = "Копировать"), 1400);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

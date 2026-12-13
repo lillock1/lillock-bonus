@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>21 полезный Telegram-бот + 6 веб-сервисов для каналов, медиа и автоматизации · lillock</title>
+  <style>
+    :root {
+      --bg: #0b0c0f;
+      --surface: #111318;
+      --surface-hover: #161920;
+      --code-bg: #151821;
+      --border: #222631;
+      --border-strong: #323846;
+      --text: #eceef2;
+      --text-secondary: #a2aab8;
+      --text-muted: #6c7484;
+      --quote-bg: #13161e;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+    }
+    html[data-theme="light"] {
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --surface-hover: #f1f3f6;
+      --code-bg: #f3f5f8;
+      --border: #e3e6ec;
+      --border-strong: #c8ceda;
+      --text: #12151c;
+      --text-secondary: #4c5565;
+      --text-muted: #7a8394;
+      --quote-bg: #f3f5f8;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .topbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      height: 34px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text-secondary);
+      font: inherit;
+      font-size: 13px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color .15s, color .15s, background .15s;
+    }
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+    .article {
+      margin-top: 24px;
+    }
+    .article > *:first-child { margin-top: 0; }
+    .article h3 {
+      margin: 28px 0 10px;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .article h3:first-child {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 0;
+    }
+    .article h4 {
+      margin: 20px 0 8px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .article p {
+      margin: 0 0 12px;
+      color: var(--text-secondary);
+    }
+    .article strong { color: var(--text); font-weight: 600; }
+    .article em { color: var(--text-secondary); }
+    .article ul, .article ol {
+      margin: 0 0 14px;
+      padding-left: 20px;
+      color: var(--text-secondary);
+    }
+    .article li { margin-bottom: 8px; }
+    .article li:last-child { margin-bottom: 0; }
+    .article blockquote {
+      margin: 14px 0;
+      padding: 12px 16px;
+      border-left: 2px solid var(--border-strong);
+      background: var(--quote-bg);
+      border-radius: 0 8px 8px 0;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+    .article hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 22px 0;
+    }
+    .article a {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .article figure {
+      margin: 16px 0;
+      padding: 0;
+    }
+    .article figure img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .article figcaption {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .article code {
+      font-family: var(--font-mono);
+      font-size: 0.87em;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      word-break: break-word;
+    }
+    .code-box {
+      margin: 12px 0 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--code-bg);
+      overflow: hidden;
+    }
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .code-lang {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .copy-btn {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-secondary);
+      font: inherit;
+      font-size: 12px;
+      padding: 2px 9px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--border-strong); color: var(--text); }
+    .code-box pre {
+      margin: 0;
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .code-box pre code {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      font-size: inherit;
+      word-break: normal;
+      white-space: pre;
+    }
+    .footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .footer a {
+      color: var(--text-secondary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .footer a:hover { color: var(--text); }
+    @media (max-width: 640px) {
+      .wrap { padding: 20px 14px 48px; }
+      .topbar { flex-direction: column; }
+      h1 { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div>
+        <div class="kicker">lillock · инструкция</div>
+        <h1>21 полезный Telegram-бот + 6 веб-сервисов для каналов, медиа и автоматизации</h1>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn-ghost" id="themeBtn">Светлая тема</button>
+        <a class="btn-ghost" href="https://funpay.com/users/18185027/" target="_blank" rel="noopener">FunPay ↗</a>
+      </div>
+    </header>
+    <main class="article">
+      <p>Подборка из 21 реально существующего и работающего Telegram-бота плюс 6 проверенных бесплатных веб-сервисов для администрирования каналов и чатов, создания стикеров, аналитики, скачивания медиа, работы со звуком и базовой безопасности.</p><h3>Точный состав подборки (27 инструментов: 21 Telegram-бот + 6 веб-сервисов)</h3><ul><li>Каналы, посты и монетизация: 7 ботов (@ControllerBot, @TelepostBot, @Telegraph, @like, @vote, @QuizBot, @Donate)</li><li>Стикеры, разработка, модерация и статистика: 7 ботов (@BotFather, @Stickers, @SpamBot, @TGStat_Bot, @Combot, @MissRose_bot, @GroupHelpBot)</li><li>Медиа, речь, файлы, почта и безопасность: 7 ботов (@SaveAsBot, @Voicybot, @DrWebBot, @TempMailBot, @GmailBot, @gif, @vid)</li><li>Дополнительные бесплатные веб-сервисы: 6 площадок (TGStat, Telemetr, Telegra.ph, Cobalt Tools, Remove.bg, Photopea)</li></ul><h3>1. Telegram-боты для ведения каналов, публикаций и монетизации (7 ботов)</h3><ul><li><strong>@ControllerBot</strong> - подключение Telegram-канала для верстки постов с форматированием, реакциями, кликабельными URL-кнопками под постом и отложенным автопостингом по расписанию.</li><li><strong>@TelepostBot</strong> - альтернативный инструмент для отложенного постинга, подготовки черновиков, настройки кнопок-ссылок и совместного управления каналом несколькими редакторами.</li><li><strong>@Telegraph</strong> - официальный бот платформы публикаций Telegra.ph: позволяет авторизовываться в браузере без отдельного логина, видеть список своих статей и просматривать статистику просмотров.</li><li><strong>@like</strong> - официальный бот для добавления под постами в канале счетчиков реакций в виде кнопок с любыми эмодзи (голосования лайк/дизлайк прямо под постом).</li><li><strong>@vote</strong> - официальный бот для создания опросов с несколькими вариантами ответов и пересылки готового опроса сразу в несколько каналов и чатов.</li><li><strong>@QuizBot</strong> - официальный конструктор викторин и тестов от команды Telegram: задает последовательность вопросов с таймером, подсчитывает баллы и выводит таблицу лидеров.</li><li><strong>@Donate</strong> - официальный сервис монетизации Telegram: настройка платных подписок на закрытые каналы и прием регулярных донатов от аудитории.</li></ul><h3>2. Telegram-боты для разработки, стикеров, защиты аккаунта и чатов (7 ботов)</h3><ul><li><strong>@BotFather</strong> - главный официальный бот Telegram для регистрации новых ботов (/newbot), получения и смены API-токенов, настройки команд, описаний и привязки Mini Apps.</li><li><strong>@Stickers</strong> - официальный бот для создания и публикации своих стикерпаков (/newpack) и наборов кастомных эмодзи (/newemojipack) с привязкой к смайлам.</li><li><strong>@SpamBot</strong> - официальный бот проверки статуса ограничений аккаунта (временный или строгий спам-блок) и подачи апелляции при ошибочной блокировке.</li><li><strong>@TGStat_Bot</strong> - официальный бот аналитики TGStat: мгновенная сводка по любому открытому каналу прямо в Telegram (подписчики, охваты, индекс цитирования, вовлеченность) перед покупкой рекламы.</li><li><strong>@Combot</strong> - сервис глубокой аналитики и модерации крупных чатов: графики активности участников, система уровней/репутации, антиспам-фильтры и триггерные автоответы.</li><li><strong>@MissRose_bot</strong> - массовый бот для защиты и администрирования групп: капча для новых участников, предупреждения (варны), блокировка ссылок/флуда, правила и приветствия.</li><li><strong>@GroupHelpBot</strong> - альтернативный мощный администратор чатов с детальной настройкой ночного режима, фильтрацией запрещенных слов, удалением системных сообщений о входе и проверкой ботов.</li></ul><h3>3. Telegram-боты для медиа, голоса, почты и безопасности (7 ботов)</h3><ul><li><strong>@SaveAsBot</strong> - загрузка видео, фото и аудио по прямой ссылке из Instagram, TikTok, Pinterest и других площадок прямо в чат мессенджера.</li><li><strong>@Voicybot</strong> - распознавание речи из голосовых сообщений и аудиофайлов: пересылаете войс в бота или добавляете в чат, чтобы получать текстовую расшифровку.</li><li><strong>@DrWebBot</strong> - официальный антивирусный бот от Dr.Web: проверяет пересланные документы, архивы, APK и подозрительные ссылки перед открытием на ПК или смартфоне.</li><li><strong>@TempMailBot</strong> - генератор одноразовых временных email-адресов прямо в Telegram для быстрых регистраций на сайтах без захламления основной почты спамом.</li><li><strong>@GmailBot</strong> - официальная интеграция для получения уведомлений о новых письмах Gmail и быстрого ответа на них из окна мессенджера.</li><li><strong>@gif</strong> - официальный встроенный инлайн-бот поиска GIF-анимаций: введите @gif и ключевое слово в строке ввода любого чата.</li><li><strong>@vid</strong> - официальный инлайн-бот быстрого поиска роликов YouTube по ключевым словам прямо внутри переписки без открытия браузера.</li></ul><h3>4. Дополнительные бесплатные веб-сервисы для авторов и дизайнеров (6 сервисов)</h3><ul><li><strong>TGStat (tgstat.ru) и Telemetr</strong> - две основные базы статистики каналов в СНГ: показывают почасовую динамику просмотров и перепостов, помогая отсеивать накрутку до оплаты рекламы.</li><li><strong>Telegra.ph</strong> - легкий редактор статей, гайдов и портфолио с чистой версткой без рекламы.</li><li><strong>Cobalt Tools (cobalt.tools)</strong> - бесплатный веб-загрузчик видео и чистого аудио (MP4/MP3) из YouTube, TikTok, SoundCloud и X без водяных знаков и всплывающих окон.</li><li><strong>Remove.bg</strong> - мгновенное автоматическое удаление фона с портретов и предметных фото для обложек и карточек.</li><li><strong>Photopea.com</strong> - полноценный онлайн-редактор изображений в браузере с поддержкой слоев и формата PSD без установки тяжелого ПО на ПК.</li></ul>
+    </main>
+    <footer class="footer">
+      <span>Если инструкция помогла на практике, буду рада честному отзыву на FunPay.</span>
+      <a href="https://funpay.com/users/18185027/" target="_blank" rel="noopener">Магазин lillock ↗</a>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById("themeBtn");
+      function setTheme(t) {
+        root.setAttribute("data-theme", t);
+        btn.textContent = t === "dark" ? "Светлая тема" : "Тёмная тема";
+        localStorage.setItem("lillock_theme", t);
+      }
+      setTheme(localStorage.getItem("lillock_theme") || "dark");
+      btn.addEventListener("click", () => setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+      document.querySelectorAll("[data-copy]").forEach((cb) => {
+        cb.addEventListener("click", function () {
+          const code = this.closest(".code-box").querySelector("code").textContent;
+          navigator.clipboard.writeText(code).then(() => {
+            cb.textContent = "Скопировано ✓";
+            setTimeout(() => (cb.textContent = "Копировать"), 1400);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

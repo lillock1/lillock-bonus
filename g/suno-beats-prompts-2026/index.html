@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Suno AI: 105 готовых промтов и стилей для генерации битов и сэмплов (v3.5 / v4) · lillock</title>
+  <style>
+    :root {
+      --bg: #0b0c0f;
+      --surface: #111318;
+      --surface-hover: #161920;
+      --code-bg: #151821;
+      --border: #222631;
+      --border-strong: #323846;
+      --text: #eceef2;
+      --text-secondary: #a2aab8;
+      --text-muted: #6c7484;
+      --quote-bg: #13161e;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+    }
+    html[data-theme="light"] {
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --surface-hover: #f1f3f6;
+      --code-bg: #f3f5f8;
+      --border: #e3e6ec;
+      --border-strong: #c8ceda;
+      --text: #12151c;
+      --text-secondary: #4c5565;
+      --text-muted: #7a8394;
+      --quote-bg: #f3f5f8;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .topbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      height: 34px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text-secondary);
+      font: inherit;
+      font-size: 13px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color .15s, color .15s, background .15s;
+    }
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+    .article {
+      margin-top: 24px;
+    }
+    .article > *:first-child { margin-top: 0; }
+    .article h3 {
+      margin: 28px 0 10px;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .article h3:first-child {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 0;
+    }
+    .article h4 {
+      margin: 20px 0 8px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .article p {
+      margin: 0 0 12px;
+      color: var(--text-secondary);
+    }
+    .article strong { color: var(--text); font-weight: 600; }
+    .article em { color: var(--text-secondary); }
+    .article ul, .article ol {
+      margin: 0 0 14px;
+      padding-left: 20px;
+      color: var(--text-secondary);
+    }
+    .article li { margin-bottom: 8px; }
+    .article li:last-child { margin-bottom: 0; }
+    .article blockquote {
+      margin: 14px 0;
+      padding: 12px 16px;
+      border-left: 2px solid var(--border-strong);
+      background: var(--quote-bg);
+      border-radius: 0 8px 8px 0;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+    .article hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 22px 0;
+    }
+    .article a {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .article figure {
+      margin: 16px 0;
+      padding: 0;
+    }
+    .article figure img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .article figcaption {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .article code {
+      font-family: var(--font-mono);
+      font-size: 0.87em;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      word-break: break-word;
+    }
+    .code-box {
+      margin: 12px 0 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--code-bg);
+      overflow: hidden;
+    }
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .code-lang {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .copy-btn {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-secondary);
+      font: inherit;
+      font-size: 12px;
+      padding: 2px 9px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--border-strong); color: var(--text); }
+    .code-box pre {
+      margin: 0;
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .code-box pre code {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      font-size: inherit;
+      word-break: normal;
+      white-space: pre;
+    }
+    .footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .footer a {
+      color: var(--text-secondary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .footer a:hover { color: var(--text); }
+    @media (max-width: 640px) {
+      .wrap { padding: 20px 14px 48px; }
+      .topbar { flex-direction: column; }
+      h1 { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div>
+        <div class="kicker">lillock · инструкция</div>
+        <h1>Suno AI: 105 готовых промтов и стилей для генерации битов и сэмплов (v3.5 / v4)</h1>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn-ghost" id="themeBtn">Светлая тема</button>
+        <a class="btn-ghost" href="https://funpay.com/users/18185027/" target="_blank" rel="noopener">FunPay ↗</a>
+      </div>
+    </header>
+    <main class="article">
+      <p>Крупная библиотека из 105 готовых английских промтов для генерации инструментальных битов и сэмплов в Suno AI (версии v3.5 / v4), дополненная базовой формулой поля Style, правилами защиты от случайного вокала и модификаторами тембра для нарезки под FL Studio.</p><h3>Точный состав материала (105 жанровых промтов + формулы и модификаторы)</h3><ul><li>Базовая 5-компонентная формула составления запроса + правила отключения вокала (Custom Mode / Instrumental)</li><li>Раздел 1: Dark Trap, Rage и Opium - 15 промтов</li><li>Раздел 2: PluggnB, Cloud Rap и Ambient - 12 промтов</li><li>Раздел 3: UK / NY Drill, Detroit и Memphis - 12 промтов</li><li>Раздел 4: Phonk, Drift, Hoodtrap, Jerk и Jersey Club - 12 промтов</li><li>Раздел 5: Boom Bap, Jazz Rap, Soul и Lo-Fi - 12 промтов</li><li>Раздел 6: R&amp;B, Smooth Trap, Afro и Pop - 12 промтов</li><li>Раздел 7: Hyperpop, Glitch, Synthwave и Electronic - 12 промтов</li><li>Раздел 8: Rock, Post-Punk, Metal и Alternative - 10 промтов</li><li>Раздел 9: Сухие мелодические лупы без ударных под нарезку в DAW - 8 промтов</li><li>Раздел 10: 12 комбинируемых тегов-модификаторов сведения и грува</li></ul><h3>Базовая формула и защита от каши/вокала</h3><p>Оптимальная длина поля Style of Music - от 120 до 180 символов по формуле: [Поджанр] + [Темп и грув] + [1-2 ведущих инструмента] + [Характер баса и ударных] + [Атмосфера/Сведение]. Никогда не перечисляйте больше 3-4 инструментов в одном запросе. Обязательно включайте переключатель Instrumental; при работе в Custom Mode без переключателя впишите в поле Lyrics только теги [Instrumental Intro], [Beat Drop], [Instrumental Break].</p><h3>1. Dark Trap, Rage и Opium (15 промтов)</h3><ul><li>1. rage trap instrumental, distorted 808, aggressive supersaw synths, 145 bpm, punchy snare, wide stereo</li><li>2. opium style dark trap beat, metallic synth lead, overloaded buzzing 808, fast hi-hat rolls, 150 bpm</li><li>3. alien synth trap instrumental, futuristic arpeggio, heavy clipped sub bass, hard clap, 142 bpm</li><li>4. industrial dark trap beat, gritty distorted guitar stab, cavernous 808 bass, cold atmosphere, 138 bpm</li><li>5. evil trap instrumental, eerie minor bell melody, menacing brass hit, sliding 808, 140 bpm</li><li>6. hyper-aggressive rage beat, rave lead synth, bouncy distorted bass, crisp trap drums, 154 bpm</li><li>7. minimal dark trap, deep resonant sub 808, sparse haunting piano, sharp rimshot, 132 bpm</li><li>8. chaotic experimental rage instrumental, bitcrushed synth chords, booming 808, energetic bounce, 160 bpm</li><li>9. vamp dark synth trap, church organ pad, heavy saturated 808, fast triplet hi-hats, 146 bpm</li><li>10. gothic trap beat, dark choir texture, punchy kick, distorted sub bass, moody minor key, 136 bpm</li><li>11. cyber rage instrumental, laser synth pluck, massive stereo bassline, club trap groove, 148 bpm</li><li>12. underground trap beat, detuned analog lead, gritty 808 distortion, raw unpolished punch, 134 bpm</li><li>13. nocturnal trap instrumental, subby bass pulse, dark reversed pad, crisp hi-hat bounce, 128 bpm</li><li>14. orchestral trap beat, aggressive staccato strings, hard hitting 808, epic cinematic drums, 140 bpm</li><li>15. melodic rage trap, bright emotional synth chords, distorted 808 bounce, high energy, 152 bpm</li></ul><h3>2. PluggnB, Cloud Rap и Ambient (12 промтов)</h3><ul><li>16. pluggnb instrumental, lush rhodes electric piano, dreamy bell chords, 138 bpm, bouncy zaytoven hi-hats, warm 808</li><li>17. smooth pluggnb beat, jazzy seventh chords, soft sine lead, clean 808 glide, airy pad, 134 bpm</li><li>18. cloud rap beat, ethereal synth pad, reverb guitar plucks, dreamy atmospheric texture, deep sub bass, 125 bpm</li><li>19. classic 2010s cloud trap instrumental, washed out vaporwave sample, shimmering bells, soft 808, 130 bpm</li><li>20. asian pluggnb instrumental, koto pluck melody, glossy digital synth, warm round 808, crisp snare, 140 bpm</li><li>21. dark plugg beat, mysterious flute lead, bouncy minimalist 808, tight percussion, 136 bpm</li><li>22. ambient trap instrumental, vast shimmering drone pad, delicate piano notes, deep sub bass, 118 bpm</li><li>23. melodic plugg beat, nostalgic strings, bright marimba, clean punchy 808, laid back bounce, 132 bpm</li><li>24. dreamy bedroom cloud rap beat, lo-fi tape synth, gentle chorus guitar, warm bass, 122 bpm</li><li>25. luxury pluggnb instrumental, warm brass pad, sparkling arp melody, deep 808, smooth groove, 139 bpm</li><li>26. spacey ethereal trap beat, stereo delay synth bells, floating pad, soft kick and 808, 126 bpm</li><li>27. acoustic pluggnb beat, nylon fingerstyle guitar, soft electric piano, warm sub bass, 135 bpm</li></ul><h3>3. UK / NY Drill, Detroit и Memphis (12 промтов)</h3><ul><li>28. uk drill instrumental, sliding 808 bassline, dark choir pad, minor piano melody, syncopated hi-hats, 142 bpm</li><li>29. ny drill beat, aggressive vocal chop sample, heavy 808 glides, crisp counter-snare, 144 bpm</li><li>30. melodic uk drill instrumental, Spanish acoustic guitar, emotional violin, deep sliding 808, 140 bpm</li><li>31. sample drill beat, pitched up soulful loop, fast jersey drill kick pattern, hard 808 glide, 146 bpm</li><li>32. detroit trap beat, fast off-beat bounce, eerie dark piano loop, heavy sliding 808, crisp rimshots, 185 bpm</li><li>33. flint Michigan rap instrumental, staccato organ chords, fast punchy bassline, cowbell accent, 190 bpm</li><li>34. scam rap detroit beat, quirky retro synth bass, sharp off-beat snare, energetic fast bounce, 182 bpm</li><li>35. dark memphis rap instrumental, lo-fi tape hiss, ominous horror piano, booming sub 808, 130 bpm</li><li>36. vintage 90s memphis beat, gritty cassette saturation, creepy bell loop, analog drum machine, 126 bpm</li><li>37. orchestral drill beat, dramatic cello ostinato, aggressive sliding 808, sharp drill percussion, 141 bpm</li><li>38. french drill instrumental, moody mediterranean guitar, deep gliding bass, crisp hi-hat bounce, 138 bpm</li><li>39. hard grime drill crossover, square wave sub bass, sharp brass hit, dark syncopated drums, 140 bpm</li></ul><h3>4. Phonk, Drift, Hoodtrap, Jerk и Jersey Club (12 промтов)</h3><ul><li>40. phonk instrumental, memphis cowbell melody, heavy distorted 808, gritty tape saturation, lo-fi texture, 130 bpm</li><li>41. aggressive drift phonk beat, roaring distorted cowbell lead, massive clipped 808, fast house kick, 136 bpm</li><li>42. chill rare phonk instrumental, smoky jazz Rhodes sample, crisp boom bap drums, warm sub bass, 120 bpm</li><li>43. brazilian phonk instrumental, metallic funk percussive hit, distorted sub bassline, driving club kick, 132 bpm</li><li>44. jerk rap instrumental, bouncy clapping rhythm, bright 8-bit synth lead, punchy 808 bass, 140 bpm</li><li>45. hoodtrap jerk beat, catchy sample chop, rapid jersey kicks, bubbly synth pluck, 144 bpm</li><li>46. dark hoodtrap instrumental, eerie string stab, bouncy double-kick groove, crisp snare, 142 bpm</li><li>47. jersey club trap beat, fast bed squeak sample, driving triplets kick pattern, energetic 808, 145 bpm</li><li>48. melodic jersey club instrumental, dreamy R&amp;B synth chords, rapid kick bounce, crisp claps, 140 bpm</li><li>49. new jazz trap beat, bright playful lead synth, bouncy off-kilter 808, colorful chords, 136 bpm</li><li>50. sigilkore inspired instrumental, fast chaotic digital synths, clipped sub bass, snappy drums, 158 bpm</li><li>51. cosmic phonk instrumental, spaced out cowbell reverb, deep rolling bassline, crisp snare, 128 bpm</li></ul><h3>5. Boom Bap, Jazz Rap, Soul и Lo-Fi (12 промтов)</h3><ul><li>52. 90s boom bap instrumental, dusty jazz piano sample, vinyl crackle, punchy acoustic kick, crisp snare, 92 bpm</li><li>53. gritty nyc underground boom bap, dark cello loop, swung MPC drums, deep upright bassline, 88 bpm</li><li>54. soulful sample-based hip hop beat, warm vintage brass, chopped gospel organ, dusty drums, 90 bpm</li><li>55. jazz rap instrumental, mellow Rhodes chords, smooth tenor sax phrases, laid back boom bap groove, 86 bpm</li><li>56. lofi hip hop instrumental, warm tape wobble electric piano, gentle rain ambience, soft dusty kick, 78 bpm</li><li>57. conscious hip hop beat, emotional acoustic piano, muted trumpet accents, deep warm bass guitar, 89 bpm</li><li>58. west coast g-funk instrumental, high pitched sine worm synth, funky slap bass, crisp snare, 95 bpm</li><li>59. chillhop study beat, delicate nylon guitar arpeggio, soft vinyl hiss, mellow rimshot groove, 82 bpm</li><li>60. drumless abstract hip hop instrumental, dusty soulful loop, warm upright bass, tape hiss, no drums, 84 bpm</li><li>61. old school golden era rap beat, funky breakbeat drums, horn stabs, scratch textures, 96 bpm</li><li>62. jazzy neo-soul hip hop instrumental, lush fender rhodes, live brush drums, round bass guitar, 85 bpm</li><li>63. dark alchemist style beat, haunting vintage synth loop, minimal dusty drums, deep sub bass, 80 bpm</li></ul><h3>6. R&amp;B, Smooth Trap, Afro и Pop (12 промтов)</h3><ul><li>64. contemporary rnb trap beat, warm analog synth, silky electric guitar, deep sub bass, moody night vibe, 115 bpm</li><li>65. dark 90s rnb trap soul instrumental, filtered lush pads, slow heavy 808, crisp rimshot, 108 bpm</li><li>66. melodic pop rap beat, catchy acoustic guitar loop, bright trap hi-hats, clean radio mix 808, 124 bpm</li><li>67. afrobeats instrumental, warm marimba groove, syncopated shaker rhythm, smooth log drum bass, 106 bpm</li><li>68. afro-swing uk beat, clean muted electric guitar, bouncy island percussion, warm sub bass, 110 bpm</li><li>69. amapiano instrumental, deep log drum bassline, airy Rhodes chords, hypnotic shaker groove, 112 bpm</li><li>70. romantic acoustic pop trap, fingerstyle guitar chords, subtle synth pad, clean light 808, 120 bpm</li><li>71. deep house pop rap instrumental, warm rolling organ bass, four-on-the-floor kick, emotional piano, 122 bpm</li><li>72. latin reggaeton trap fusion, dembow drum groove, nylon guitar riff, deep sub bass, 96 bpm</li><li>73. sexy neo-rnb instrumental, lush ambient chords, slow crisp snaps, deep round sub pulse, 92 bpm</li><li>74. radio-ready modern pop beat, punchy crisp drums, bright synth plucks, warm bassline, 118 bpm</li><li>75. dancehall pop instrumental, tropical marimba chords, tight syncopated snare, subby groove, 102 bpm</li></ul><h3>7. Hyperpop, Glitch, Synthwave и Electronic (12 промтов)</h3><ul><li>76. hyperpop glitch beat, bright saw chords, distorted bass, fast pitched percussion, digital fx, 160 bpm</li><li>77. digicore instrumental, chiptune 8-bit arpeggios, emotional supersaw chords, punchy trap drums, 152 bpm</li><li>78. 80s dark synthwave instrumental, analog retro arpeggio bass, gated reverb snare, neon lead synth, 118 bpm</li><li>79. outrun retro electro beat, warm Juno synth chords, driving bassline, vintage LinnDrum groove, 124 bpm</li><li>80. melodic uk garage beat, chopped ambient chords, swung two-step percussion, warm reese bass, 132 bpm</li><li>81. liquid drum and bass instrumental, lush atmospheric pads, fast crisp breakbeats, deep sub bass, 174 bpm</li><li>82. neurofunk dnb instrumental, aggressive modulated reese bass, tight punchy drums, dark sci-fi fx, 172 bpm</li><li>83. future bass instrumental, huge sidechained supersaw chords, bright bell melody, crisp trap snare, 148 bpm</li><li>84. melodic techno instrumental, hypnotic driving kick, rolling analog bass, atmospheric acid sequence, 130 bpm</li><li>85. breakcore glitch instrumental, rapid chopped amen breakbeats, ambient dreamy synth pad, deep sub, 175 bpm</li><li>86. french electro house beat, crunchy distorted slap bass, crisp four-on-the-floor kick, retro synth, 126 bpm</li><li>87. cybernetic electro-trap, metallic FM bass stabs, tight futuristic drums, glitch transitions, 140 bpm</li></ul><h3>8. Rock, Post-Punk, Metal и Alternative (10 промтов)</h3><ul><li>88. russian post-punk instrumental vibe, cold chorus electric guitar, driving bassline, lo-fi drum machine, 136 bpm</li><li>89. modern emo trap rock beat, clean chorus electric guitar, moody trap hi-hats, heavy 808, 134 bpm</li><li>90. grunge rock instrumental, fuzzy distorted power chords, heavy live acoustic drums, gritty bass guitar, 116 bpm</li><li>91. nu-metal trap crossover, down-tuned heavy guitar riff, booming 808 sub, industrial drum slam, 130 bpm</li><li>92. shoegaze alternative instrumental, wall of reverb guitars, dreamy melancholy chords, steady live drums, 122 bpm</li><li>93. pop-punk instrumental beat, fast energetic palm-muted guitars, punchy live snare, bright bass, 165 bpm</li><li>94. indie rock garage beat, jangly clean electric guitar, warm analog bass, tight room drums, 126 bpm</li><li>95. modern djent metal instrumental, polyrhythmic seven-string guitar riff, tight double-kick, dark synth, 140 bpm</li><li>96. gothic darkwave rock instrumental, melancholic synth lead, echoing guitar arpeggio, punchy machine drums, 128 bpm</li><li>97. blues rock groove instrumental, gritty overdrive guitar riff, warm Hammond organ, solid drum pocket, 98 bpm</li></ul><h3>9. Чистые сэмплы и лупы без ударных под нарезку в FL Studio (8 промтов)</h3><ul><li>98. melody loop only, no drums, no percussion, dark minor piano arpeggio, dry studio mix, 140 bpm</li><li>99. dry acoustic guitar sample loop, no drums, melancholic fingerpicking chords, clean close mic, 130 bpm</li><li>100. vintage soul sample loop, no drums, warm Rhodes and muted brass phrases, vinyl warmth, 90 bpm</li><li>101. ambient bell and pad starter loop, no drums, no bass, dreamy minor progression, clean stereo, 136 bpm</li><li>102. orchestral dark violin and cello loop, no drums, dramatic cinematic tension, dry room mix, 142 bpm</li><li>103. retro analog synth lead and chords loop, no drums, warm tape chorus texture, 120 bpm</li><li>104. ethereal vocal-free choir and harp loop, no drums, dark trap starter melody, clean mix, 138 bpm</li><li>105. spanish nylon guitar melody loop, no drums, fast intricate flamenco chords for drill chop, 144 bpm</li></ul><h3>10. 12 готовых модификаторов звучания (добавляйте в конец любого промта)</h3><ul><li>Сухой студийный микс под свое сведение: dry mix, close mic, minimal reverb</li><li>Аналоговая винтажная текстура: analog tape saturation, subtle vinyl warmth, 1990s hardware</li><li>Плотный клиппинг ударных: hard clipped 808, punchy transient kick, loud master</li><li>Широкая атмосфера: wide stereo image, lush atmospheric reverb, spacious ambience</li><li>Убираем барабаны для сэмплинга: no drums, no percussion, melody loop only</li><li>Убираем бас: no bass, mid-high melody only</li><li>Четкий ритмичный кач: bouncy off-beat groove, tight swing percussion</li><li>Минорный мрачный оттенок: dark minor key, eerie tense harmony</li><li>Мажорное яркое настроение: uplifting bright major chords, euphoric synth</li><li>Для читки с быстрой подачей: sparse open arrangement, space for vocals</li><li>Смена настроения в яме: dynamic beat switch, minimal intro build</li><li>Усиление субниза: sub-heavy low end, deep clean sine 808</li></ul>
+    </main>
+    <footer class="footer">
+      <span>Если инструкция помогла на практике, буду рада честному отзыву на FunPay.</span>
+      <a href="https://funpay.com/users/18185027/" target="_blank" rel="noopener">Магазин lillock ↗</a>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById("themeBtn");
+      function setTheme(t) {
+        root.setAttribute("data-theme", t);
+        btn.textContent = t === "dark" ? "Светлая тема" : "Тёмная тема";
+        localStorage.setItem("lillock_theme", t);
+      }
+      setTheme(localStorage.getItem("lillock_theme") || "dark");
+      btn.addEventListener("click", () => setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+      document.querySelectorAll("[data-copy]").forEach((cb) => {
+        cb.addEventListener("click", function () {
+          const code = this.closest(".code-box").querySelector("code").textContent;
+          navigator.clipboard.writeText(code).then(() => {
+            cb.textContent = "Скопировано ✓";
+            setTimeout(() => (cb.textContent = "Копировать"), 1400);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
