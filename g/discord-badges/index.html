@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Discord: Актуальные значки профиля (2026) · lillock</title>
+  <style>
+    :root {
+      --bg: #0b0c0f;
+      --surface: #111318;
+      --surface-hover: #161920;
+      --code-bg: #151821;
+      --border: #222631;
+      --border-strong: #323846;
+      --text: #eceef2;
+      --text-secondary: #a2aab8;
+      --text-muted: #6c7484;
+      --quote-bg: #13161e;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+    }
+    html[data-theme="light"] {
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --surface-hover: #f1f3f6;
+      --code-bg: #f3f5f8;
+      --border: #e3e6ec;
+      --border-strong: #c8ceda;
+      --text: #12151c;
+      --text-secondary: #4c5565;
+      --text-muted: #7a8394;
+      --quote-bg: #f3f5f8;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .topbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      height: 34px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text-secondary);
+      font: inherit;
+      font-size: 13px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color .15s, color .15s, background .15s;
+    }
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+    .article {
+      margin-top: 24px;
+    }
+    .article > *:first-child { margin-top: 0; }
+    .article h3 {
+      margin: 28px 0 10px;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .article h3:first-child {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 0;
+    }
+    .article h4 {
+      margin: 20px 0 8px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .article p {
+      margin: 0 0 12px;
+      color: var(--text-secondary);
+    }
+    .article strong { color: var(--text); font-weight: 600; }
+    .article em { color: var(--text-secondary); }
+    .article ul, .article ol {
+      margin: 0 0 14px;
+      padding-left: 20px;
+      color: var(--text-secondary);
+    }
+    .article li { margin-bottom: 8px; }
+    .article li:last-child { margin-bottom: 0; }
+    .article blockquote {
+      margin: 14px 0;
+      padding: 12px 16px;
+      border-left: 2px solid var(--border-strong);
+      background: var(--quote-bg);
+      border-radius: 0 8px 8px 0;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+    .article hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 22px 0;
+    }
+    .article a {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .article figure {
+      margin: 16px 0;
+      padding: 0;
+    }
+    .article figure img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .article figcaption {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .article code {
+      font-family: var(--font-mono);
+      font-size: 0.87em;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      word-break: break-word;
+    }
+    .code-box {
+      margin: 12px 0 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--code-bg);
+      overflow: hidden;
+    }
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .code-lang {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .copy-btn {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-secondary);
+      font: inherit;
+      font-size: 12px;
+      padding: 2px 9px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--border-strong); color: var(--text); }
+    .code-box pre {
+      margin: 0;
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .code-box pre code {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      font-size: inherit;
+      word-break: normal;
+      white-space: pre;
+    }
+    .footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .footer a {
+      color: var(--text-secondary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .footer a:hover { color: var(--text); }
+    @media (max-width: 640px) {
+      .wrap { padding: 20px 14px 48px; }
+      .topbar { flex-direction: column; }
+      h1 { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div>
+        <div class="kicker">lillock · инструкция</div>
+        <h1>Discord: Актуальные значки профиля (2026)</h1>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn-ghost" id="themeBtn">Светлая тема</button>
+        <a class="btn-ghost" href="https://funpay.com/users/18185027/" target="_blank" rel="noopener">FunPay ↗</a>
+      </div>
+    </header>
+    <main class="article">
+      <p>Актуальная на конец 2026 года инструкция по значкам профиля Discord: какие бесплатные значки реально выдаются прямо сейчас, что нужно включить в настройках клиента, а какие значки давно закрыты платформой.</p>
+
+<blockquote><strong>Важно перед началом:</strong> в 2025 году Discord закрыл сразу два популярных значка из старых гайдов (<strong>Active Developer</strong> и <strong>HypeSquad Houses</strong>). Не используйте сторонние скрипты или модифицированные клиенты для накрутки квестов, это нарушает правила Discord и может привести к блокировке аккаунта.</blockquote>
+
+<h3>1. Что точно закрыто и больше не выдаётся (не тратьте время)</h3>
+<ul>
+  <li><strong>Active Developer:</strong> официально закрыт Discord и полностью удалён из профилей 5 декабря 2025 года.</li>
+  <li><strong>HypeSquad Houses (Bravery, Brilliance, Balance):</strong> вкладка вступления в дом удалена из настроек клиента в сентябре 2025 года; новым аккаунтам стандартным путём этот значок недоступен.</li>
+  <li><strong>Ранние исторические значки:</strong> Early Supporter, Early Verified Bot Developer, Moderator Programs Alumni, HypeSquad Events и Partnered Server Owner также больше не выдаются.</li>
+</ul>
+
+<h3>2. Какие бесплатные значки можно получить сейчас</h3>
+<ul>
+  <li><strong>Game Time (Время в играх):</strong> отображает суммарные часы игровой активности через десктопный клиент (есть ступени прогресса вплоть до тысяч часов).</li>
+  <li><strong>Game Variety (Разнообразие игр):</strong> выдаётся за запуск разных подтверждённых игр (ступени от 2 игр до 100+).</li>
+  <li><strong>Streaming (Стриминг):</strong> начисляется за трансляции экрана (Go Live) в голосовых каналах друзьям или на серверах.</li>
+  <li><strong>Account Age (Возраст аккаунта):</strong> появляется автоматически по мере срока жизни учётной записи (от 1 года).</li>
+  <li><strong>Completed a Quest (Квесты Discord) и Orbs / Orbs Apprentice:</strong> выдаются за выполнение официальных игровых/партнёрских заданий внутри вкладки Quests и получение наградной валюты Orbs. <em>Оговорка по региону:</em> доступность вкладок Quests и Orbs зависит от официальной поддержки региона со стороны самого Discord (в ряде стран и на IP-адресах РФ квесты официально недоступны).</li>
+</ul>
+
+<h3>3. Обязательная настройка клиента для значков активности</h3>
+<p>Чтобы Discord учитывал часы игр, разнообразие тайтлов и стримы в профиль:</p>
+<ol>
+  <li>Откройте <strong>десктопную версию Discord</strong> на ПК (браузерная версия и телефон для трекинга части активностей подходят хуже).</li>
+  <li>Зайдите в <strong>Настройки пользователя → Конфиденциальность и безопасность</strong> (<code>Privacy &amp; Safety</code>).</li>
+  <li>Включите пункт <strong>Использовать данные для персонализации Discord</strong> (<code>Use data to personalize my Discord experience</code>).</li>
+  <li>В разделе <strong>Конфиденциальность активности</strong> (<code>Activity Privacy</code>) убедитесь, что включён показ текущей активности в статусе (<code>Display current activity as a status message</code>).</li>
+  <li>Запускайте игры напрямую с активным клиентом Discord на фоне: смена стадий значков <code>Game Time</code> и <code>Game Variety</code> обновляется не мгновенно, а с задержкой синхронизации профиля.</li>
+</ol>
+
+<h3>4. Коротко о платных значках</h3>
+<ul>
+  <li><strong>Discord Nitro:</strong> активная подписка Nitro или Nitro Basic даёт значок на всё время действия оплаты.</li>
+  <li><strong>Server Boosting:</strong> буст любого сервера даёт отдельный эволюционирующий значок (уровни растут при непрерывном удержании буста от 1 до 24+ месяцев).</li>
+</ul>
+    </main>
+    <footer class="footer">
+      <span>Если инструкция помогла на практике, буду рада честному отзыву на FunPay.</span>
+      <a href="https://funpay.com/users/18185027/" target="_blank" rel="noopener">Магазин lillock ↗</a>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById("themeBtn");
+      function setTheme(t) {
+        root.setAttribute("data-theme", t);
+        btn.textContent = t === "dark" ? "Светлая тема" : "Тёмная тема";
+        localStorage.setItem("lillock_theme", t);
+      }
+      setTheme(localStorage.getItem("lillock_theme") || "dark");
+      btn.addEventListener("click", () => setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+      document.querySelectorAll("[data-copy]").forEach((cb) => {
+        cb.addEventListener("click", function () {
+          const code = this.closest(".code-box").querySelector("code").textContent;
+          navigator.clipboard.writeText(code).then(() => {
+            cb.textContent = "Скопировано ✓";
+            setTimeout(() => (cb.textContent = "Копировать"), 1400);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
